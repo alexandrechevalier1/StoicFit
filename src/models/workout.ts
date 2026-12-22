@@ -24,12 +24,21 @@ export interface SetLog {
   intensity?: SetIntensity;
   // true quand la charge est le poids de corps (pdc) : weightKg = charge ajoutée éventuelle
   bodyweight?: boolean;
+  /** Répétitions encore possibles en fin de série (0 = échec, 5 = 5 ou plus). Facultatif. */
+  rir?: number;
+  /** Série d'échauffement : exclue des statistiques. Absent = série de travail. */
+  isWarmup?: boolean;
 }
 
 /** Champs saisis par l'utilisateur ; le reste est complété par le store. */
-export type NewSetLog = Pick<SetLog, 'id' | 'reps' | 'weightKg' | 'date' | 'intensity' | 'bodyweight'>;
+type SetLogInput = Pick<
+  SetLog,
+  'id' | 'reps' | 'weightKg' | 'date' | 'intensity' | 'bodyweight' | 'rir' | 'isWarmup'
+>;
 
-export type SetLogChanges = Partial<Pick<SetLog, 'reps' | 'weightKg' | 'date' | 'intensity' | 'bodyweight'>>;
+export type NewSetLog = SetLogInput;
+
+export type SetLogChanges = Partial<Omit<SetLogInput, 'id'>>;
 
 export interface ExerciseDefinition {
   name: string;
@@ -73,6 +82,8 @@ export interface CompletedSet {
   performedAt: string; // ISO date string
   intensity?: SetIntensity;
   bodyweight?: boolean;
+  rir?: number;
+  isWarmup?: boolean;
 }
 
 export interface CompletedExercise {
@@ -94,6 +105,7 @@ export interface CompletedSeance {
   endedAt: string; // ISO date string (dernière série)
   durationMinutes: number;
   exercises: CompletedExercise[];
+  /** Totaux des séries de travail (échauffements exclus). */
   totalReps: number;
   totalVolumeKg: number;
 }

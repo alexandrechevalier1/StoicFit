@@ -32,6 +32,12 @@ export function formatLoad(weightKg: number, bodyweight?: boolean): string {
   return `${formatWeight(weightKg)} kg`;
 }
 
+/** Répétitions en réserve : « RIR 2 », « RIR 5+ », « Échec ». */
+export function formatRir(rir: number): string {
+  if (rir <= 0) return 'Échec';
+  return `RIR ${rir >= 5 ? '5+' : rir}`;
+}
+
 /** Durée : « 45 min », « 1 h 05 », « 2 h ». */
 export function formatDuration(totalMinutes: number): string {
   const minutes = Math.max(0, Math.round(totalMinutes));

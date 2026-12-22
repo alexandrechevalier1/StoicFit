@@ -3,7 +3,7 @@ import { Image, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View
 import Ionicons from '@expo/vector-icons/Ionicons';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useProgramStore } from '../store/programStore';
-import { useWorkoutHistory } from '../hooks/useWorkoutHistory';
+import { useWorkingHistory } from '../hooks/useWorkoutHistory';
 import { useNutritionStorage } from '../hooks/useNutritionStorage';
 import { useProfileStore } from '../store/profileStore';
 import { useThemeStore } from '../store/themeStore';
@@ -12,6 +12,7 @@ import { radius, SCREEN_PADDING, spacing, typography } from '../theme/tokens';
 import ProfileOnboardingSheet from '../components/ProfileOnboardingSheet';
 import { getLocalDateKey } from '../utils/nutritionDate';
 import { formatInteger, formatRelativeDay, formatWeight } from '../utils/format';
+import { workingSets } from '../utils/workoutHistory';
 import { pickSquareImage } from '../utils/pickImage';
 import type { ProfilStackParamList } from '../navigation/RootNavigator';
 import type { CompletedSeance } from '../models';
@@ -61,7 +62,7 @@ type Props = NativeStackScreenProps<ProfilStackParamList, 'ProfileHome'>;
 
 export default function ProfileScreen({ navigation }: Props) {
   const setLogs = useProgramStore((state) => state.setLogs);
-  const history = useWorkoutHistory();
+  const history = useWorkingHistory();
   const { goals, logsByDate, getWeeklySummary } = useNutritionStorage();
   const profile = useProfileStore((state) => state.profile);
   const displayName = useProfileStore((state) => state.displayName);
@@ -82,7 +83,7 @@ export default function ProfileScreen({ navigation }: Props) {
   // 7 derniers jours glissants
   const workoutWeek = useMemo(() => {
     const now = Date.now();
-    const recentSets = setLogs.filter((set) => {
+    const recentSets = workingSets(setLogs).filter((set) => {
       const diff = now - new Date(set.date).getTime();
       return diff >= 0 && diff <= WEEK_MS;
     });

@@ -9,7 +9,7 @@ import type { CompletedSeance, Program } from '../models';
 import { confirmDestructive, joinLines, keptHistoryNote, pluralize } from '../utils/confirm';
 import { formatInteger, formatRelativeDay, formatWeight } from '../utils/format';
 import { pickSquareImage } from '../utils/pickImage';
-import { useWorkoutHistory } from '../hooks/useWorkoutHistory';
+import { useWorkingHistory, useWorkoutHistory } from '../hooks/useWorkoutHistory';
 import type { SeancesStackParamList } from '../navigation/RootNavigator';
 import { Button, EditableItemRow, EmptyState, IconButton, ScreenHeader } from '../components/ui';
 import WorkoutCalendar from '../components/WorkoutCalendar';
@@ -81,6 +81,7 @@ type Props = NativeStackScreenProps<SeancesStackParamList, 'ProgramsList'>;
 export default function WorkoutsScreen({ navigation }: Props) {
   const programs = useProgramStore((state) => state.programs);
   const history = useWorkoutHistory();
+  const workingHistory = useWorkingHistory();
   const setLogs = useProgramStore((state) => state.setLogs);
   const addProgram = useProgramStore((state) => state.addProgram);
   const removeProgram = useProgramStore((state) => state.removeProgram);
@@ -89,7 +90,7 @@ export default function WorkoutsScreen({ navigation }: Props) {
   const [isEditing, setIsEditing] = useState(false);
   const [selectedDateKey, setSelectedDateKey] = useState<string | null>(null);
 
-  const stats = useMemo(() => computeWeekStats(history), [history]);
+  const stats = useMemo(() => computeWeekStats(workingHistory), [workingHistory]);
   // Séances du jour choisi dans le calendrier, de la plus ancienne à la plus récente.
   const selectedDaySeances = useMemo(
     () => (selectedDateKey ? history.filter((seance) => seance.dateKey === selectedDateKey).reverse() : []),

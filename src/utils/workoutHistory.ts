@@ -11,6 +11,9 @@ export const getSetLogDateKey = (log: SetLog) => getLocalDateKey(new Date(log.da
 /** Volume d'une série (reps × charge). */
 export const setVolume = (log: { reps: number; weightKg: number }) => log.reps * log.weightKg;
 
+/** Séries de travail : tout sauf les échauffements. */
+export const workingSets = <T extends { isWarmup?: boolean }>(sets: T[]): T[] => sets.filter((set) => !set.isWarmup);
+
 /**
  * Reconstruit l'historique des séances à partir des séries enregistrées.
  * Une séance effectuée = toutes les séries d'une même séance (modèle) sur une même journée.
@@ -56,6 +59,8 @@ export function buildWorkoutHistory(setLogs: SetLog[]): CompletedSeance[] {
         performedAt: log.date,
         intensity: log.intensity,
         bodyweight: log.bodyweight,
+        rir: log.rir,
+        isWarmup: log.isWarmup,
       });
     }
 
@@ -72,8 +77,8 @@ export function buildWorkoutHistory(setLogs: SetLog[]): CompletedSeance[] {
       endedAt: last.date,
       durationMinutes: Math.max(0, Math.round((toTime(last.date) - toTime(first.date)) / 60000)),
       exercises: [...exercisesById.values()],
-      totalReps: sorted.reduce((sum, log) => sum + log.reps, 0),
-      totalVolumeKg: sorted.reduce((sum, log) => sum + setVolume(log), 0),
+      totalReps: workingSets(sorted).reduce((sum, log) => sum + log.reps, 0),
+      totalVolumeKg: workingSets(sorted).reduce((sum, log) => sum + setVolume(log), 0),
     });
   }
 

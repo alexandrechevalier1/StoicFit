@@ -4,9 +4,11 @@ import type { CompletedSeance } from '../models';
 import { useThemeColors } from '../theme/useThemeColors';
 import { radius, spacing, typography } from '../theme/tokens';
 import { pluralize } from '../utils/confirm';
-import { formatDuration, formatInteger, formatLoad } from '../utils/format';
+import { formatDuration, formatInteger, formatLoad, formatRir } from '../utils/format';
 import { parseLocalDateKey } from '../utils/nutritionDate';
 import { INTENSITY_LABELS, intensityColor } from './IntensityIndicator';
+import { workingSets } from '../utils/workoutHistory';
+import SetBadge from './SetBadge';
 import { Button, Sheet } from './ui';
 
 type Props = {
@@ -41,7 +43,7 @@ export default function SeanceDaySheet({ dateKey, seances, onClose, canOpenSeanc
   return (
     <Sheet visible={dateKey != null} onClose={onClose} title={visibleDateKey ? formatDayTitle(visibleDateKey) : ''}>
       {shown.current.seances.map((seance, seanceIndex) => {
-        const setCount = seance.exercises.reduce((sum, exercise) => sum + exercise.sets.length, 0);
+        const setCount = seance.exercises.reduce((sum, exercise) => sum + workingSets(exercise.sets).length, 0);
         const timeRange =
           seance.durationMinutes > 0
             ? `${formatTime(seance.startedAt)} – ${formatTime(seance.endedAt)}`
@@ -80,21 +82,22 @@ export default function SeanceDaySheet({ dateKey, seances, onClose, canOpenSeanc
                     {exercise.name}
                   </Text>
                   <Text style={[typography.caption, { color: colors.subtleText }]}>
-                    {pluralize(exercise.sets.length, 'série')}
+                    {pluralize(workingSets(exercise.sets).length, 'série')}
                   </Text>
                 </View>
 
                 {exercise.sets.map((set, setIndex) => (
                   <View key={set.id} style={styles.setRow}>
-                    <View style={[styles.setIndex, { backgroundColor: colors.cardMuted }]}>
-                      <Text style={[typography.captionStrong, styles.tabular, { color: colors.subtleText }]}>
-                        {setIndex + 1}
-                      </Text>
-                    </View>
+                    <SetBadge sets={exercise.sets} index={setIndex} />
                     <Text style={[typography.number, styles.flex, { color: colors.text }]}>
                       {set.reps} × {formatLoad(set.weightKg, set.bodyweight)}
                     </Text>
-                    {set.intensity ? (
+                    {set.rir !== undefined ? (
+                      <Text style={[typography.caption, { color: colors.subtleText }]}>{formatRir(set.rir)}</Text>
+                    ) : null}
+                    {set.isWarmup ? (
+                      <Text style={[typography.caption, { color: colors.subtleText }]}>Échauffement</Text>
+                    ) : set.intensity ? (
                       <View style={styles.intensity}>
                         <View style={[styles.intensityDot, { backgroundColor: intensityColor(colors, set.intensity) }]} />
                         <Text style={[typography.caption, { color: colors.subtleText }]}>
@@ -136,7 +139,6 @@ function Kpi({ label, value }: { label: string; value: string }) {
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  tabular: { fontVariant: ['tabular-nums'] },
   seance: { gap: spacing.md, paddingTop: spacing.sm },
   seanceHeader: { gap: 2 },
   kpis: { flexDirection: 'row', borderRadius: radius.md, paddingVertical: spacing.md, paddingHorizontal: spacing.sm },
@@ -144,7 +146,6 @@ const styles = StyleSheet.create({
   exercise: { gap: spacing.sm },
   exerciseHeader: { flexDirection: 'row', alignItems: 'baseline', gap: spacing.sm },
   setRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-  setIndex: { width: 28, height: 28, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center' },
   intensity: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   intensityDot: { width: 8, height: 8, borderRadius: radius.pill },
 });

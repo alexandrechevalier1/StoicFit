@@ -11,7 +11,7 @@ import type { Exercise, SetLog } from '../models';
 import { confirmDestructive, keptHistoryNote, pluralize } from '../utils/confirm';
 import { formatLoad } from '../utils/format';
 import { getLocalDateKey } from '../utils/nutritionDate';
-import { getSetLogDateKey } from '../utils/workoutHistory';
+import { getSetLogDateKey, workingSets } from '../utils/workoutHistory';
 import { pickSquareImage } from '../utils/pickImage';
 import { Button, EditableItemRow, EmptyState, IconButton, ScreenHeader } from '../components/ui';
 
@@ -40,7 +40,7 @@ export default function ExercisesScreen({ route, navigation }: Props) {
     const todayKey = getLocalDateKey();
     const lastSet = new Map<string, SetLog>();
     const todayCount = new Map<string, number>();
-    setLogs.forEach((log) => {
+    workingSets(setLogs).forEach((log) => {
       if (log.seanceId !== seanceId) return;
       const current = lastSet.get(log.exerciseId);
       if (!current || new Date(log.date).getTime() >= new Date(current.date).getTime()) {

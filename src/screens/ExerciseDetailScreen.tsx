@@ -11,9 +11,12 @@ import NumericKeypad from '../components/NumericKeypad';
 import DatePicker from '../components/DatePicker';
 import RestTimerButton from '../components/RestTimerButton';
 import IntensityIndicator from '../components/IntensityIndicator';
+import SetEffortFields from '../components/SetEffortFields';
+import SetBadge from '../components/SetBadge';
 import { appendKeypadInput, parseDecimal, toDecimalInput } from '../utils/number';
 import { confirmDestructive, pluralize } from '../utils/confirm';
-import { formatInteger, formatRelativeDay, formatWeight } from '../utils/format';
+import { formatInteger, formatRelativeDay, formatRir, formatWeight } from '../utils/format';
+import { workingSets } from '../utils/workoutHistory';
 import { pickSquareImage } from '../utils/pickImage';
 import { getCatalogExercise } from '../data/catalog';
 import { getExerciseThumbnail } from '../media/exerciseMedia';
@@ -51,6 +54,12 @@ const formatLoadInput = (value: string, bodyweight: boolean) => {
   return `${value || '0'} kg`;
 };
 
+/** Le RIR n'a pas de sens pour un échauffement ; `undefined` retire la valeur enregistrée. */
+const effortFields = (rir: number | undefined, isWarmup: boolean) => ({
+  rir: isWarmup ? undefined : rir,
+  isWarmup: isWarmup || undefined,
+});
+
 const dateKeyToIso = (dateKey: string) => {
   const [year, month, day] = dateKey.split('-').map(Number);
   return new Date(year, month - 1, day, 12).toISOString();
@@ -82,7 +91,7 @@ export default function ExerciseDetailScreen({ route, navigation }: Props) {
       ),
     [setLogs, programId, seanceId, exerciseId]
   );
-  // Pour pré-remplir la saisie : dernière série de cet exercice, sinon dernière série
+  // Pour pré-remplir la saisie : dernière série de travail de cet exercice, sinon dernière série
   // du même mouvement ailleurs (même exercice du catalogue, ou même nom).
   const lastSet = useMemo(() => {
     const latest = (logs: ExerciseSet[]) =>
@@ -92,9 +101,9 @@ export default function ExerciseDetailScreen({ route, navigation }: Props) {
       );
     const nameKey = exercise?.name.trim().toLocaleLowerCase();
     return (
-      latest(exerciseSets) ??
+      latest(workingSets(exerciseSets)) ??
       latest(
-        setLogs.filter(
+        workingSets(setLogs).filter(
           (log) =>
             (exercise?.catalogId !== undefined && log.catalogId === exercise.catalogId) ||
             (nameKey !== undefined && nameKey !== '' && log.exerciseName.trim().toLocaleLowerCase() === nameKey)
@@ -116,6 +125,10 @@ export default function ExerciseDetailScreen({ route, navigation }: Props) {
   const [weightValue, setWeightValue] = useState('');
   const [weightBodyweight, setWeightBodyweight] = useState(false);
   const [editWeightBodyweight, setEditWeightBodyweight] = useState(false);
+  const [rirValue, setRirValue] = useState<number | undefined>(undefined);
+  const [isWarmup, setIsWarmup] = useState(false);
+  const [editRirValue, setEditRirValue] = useState<number | undefined>(undefined);
+  const [editIsWarmup, setEditIsWarmup] = useState(false);
   const [isGroupDateModalVisible, setIsGroupDateModalVisible] = useState(false);
   const [selectedDateKey, setSelectedDateKey] = useState<string | null>(null);
   const [groupDateValue, setGroupDateValue] = useState('');
@@ -140,7 +153,7 @@ export default function ExerciseDetailScreen({ route, navigation }: Props) {
   // Meilleure série : charge la plus lourde, puis le plus de reps à charge égale.
   const bestSet = useMemo(
     () =>
-      exerciseSets.reduce<ExerciseSet | undefined>(
+      workingSets(exerciseSets).reduce<ExerciseSet | undefined>(
         (best, log) =>
           !best || log.weightKg > best.weightKg || (log.weightKg === best.weightKg && log.reps > best.reps)
             ? log
@@ -155,6 +168,8 @@ export default function ExerciseDetailScreen({ route, navigation }: Props) {
     setRepsValue('');
     setWeightValue('');
     setWeightBodyweight(false);
+    setRirValue(undefined);
+    setIsWarmup(false);
   };
 
   const closeEditSetModal = () => {
@@ -164,6 +179,8 @@ export default function ExerciseDetailScreen({ route, navigation }: Props) {
     setEditRepsValue('');
     setEditWeightValue('');
     setEditWeightBodyweight(false);
+    setEditRirValue(undefined);
+    setEditIsWarmup(false);
   };
 
   const handleValidateSet = () => {
@@ -174,6 +191,7 @@ export default function ExerciseDetailScreen({ route, navigation }: Props) {
       date: new Date().toISOString(),
       intensity: 'faible',
       bodyweight: weightBodyweight,
+      ...effortFields(rirValue, isWarmup),
     });
     closeAddSetModal();
   };
@@ -214,6 +232,8 @@ export default function ExerciseDetailScreen({ route, navigation }: Props) {
     setEditRepsValue(String(setItem.reps));
     setEditWeightValue(toDecimalInput(setItem.weightKg));
     setEditWeightBodyweight(setItem.bodyweight ?? false);
+    setEditRirValue(setItem.rir);
+    setEditIsWarmup(setItem.isWarmup ?? false);
     setIsEditSetModalVisible(true);
   };
 
@@ -232,6 +252,7 @@ export default function ExerciseDetailScreen({ route, navigation }: Props) {
       reps: parseReps(editRepsValue),
       weightKg: parseWeight(editWeightValue),
       bodyweight: editWeightBodyweight,
+      ...effortFields(editRirValue, editIsWarmup),
       date: nextDateIso,
     });
 
@@ -370,28 +391,18 @@ export default function ExerciseDetailScreen({ route, navigation }: Props) {
     return `${day}/${month}/${year}`;
   };
 
-  const groupedSetsMap = new Map<
-    string,
-    { dateKey: string; sets: ExerciseSet[]; totalReps: number; totalVolume: number }
-  >();
+  const groupedSetsMap = new Map<string, { dateKey: string; sets: ExerciseSet[] }>();
 
   for (const setItem of exerciseSets) {
     const dateKey = getDateKey(setItem.date);
     const existing = groupedSetsMap.get(dateKey);
 
     if (!existing) {
-      groupedSetsMap.set(dateKey, {
-        dateKey,
-        sets: [setItem],
-        totalReps: setItem.reps,
-        totalVolume: setItem.reps * setItem.weightKg,
-      });
+      groupedSetsMap.set(dateKey, { dateKey, sets: [setItem] });
       continue;
     }
 
     existing.sets.push(setItem);
-    existing.totalReps += setItem.reps;
-    existing.totalVolume += setItem.reps * setItem.weightKg;
   }
 
   const setsByDate = [...groupedSetsMap.values()]
@@ -550,6 +561,10 @@ export default function ExerciseDetailScreen({ route, navigation }: Props) {
         {setsByDate.map((group) => {
           const note = seance?.notesByDate?.[group.dateKey];
           const dayLabel = formatRelativeDay(dateKeyToIso(group.dateKey));
+          const working = workingSets(group.sets);
+          const warmupCount = group.sets.length - working.length;
+          const totalReps = working.reduce((sum, item) => sum + item.reps, 0);
+          const totalVolume = working.reduce((sum, item) => sum + item.reps * item.weightKg, 0);
           return (
             <View key={group.dateKey} style={[styles.card, { backgroundColor: colors.card }]}>
               <Pressable
@@ -562,9 +577,10 @@ export default function ExerciseDetailScreen({ route, navigation }: Props) {
                   <Text style={[typography.headline, styles.capitalize, { color: colors.text }]}>{dayLabel}</Text>
                   <Text style={[typography.caption, { color: colors.subtleText }]}>
                     {[
-                      pluralize(group.sets.length, 'série'),
-                      pluralize(group.totalReps, 'rep'),
-                      group.totalVolume > 0 ? `${formatInteger(group.totalVolume)} kg` : null,
+                      working.length > 0 ? pluralize(working.length, 'série') : null,
+                      working.length > 0 ? pluralize(totalReps, 'rep') : null,
+                      totalVolume > 0 ? `${formatInteger(totalVolume)} kg` : null,
+                      warmupCount > 0 ? pluralize(warmupCount, 'échauffement') : null,
                     ]
                       .filter(Boolean)
                       .join(' · ')}
@@ -608,15 +624,20 @@ export default function ExerciseDetailScreen({ route, navigation }: Props) {
                       isEditing && pressed && { opacity: 0.6 },
                     ]}
                   >
-                    <View style={[styles.setIndex, { backgroundColor: colors.cardMuted }]}>
-                      <Text style={[typography.captionStrong, { color: colors.subtleText }]}>{index + 1}</Text>
-                    </View>
-                    <Text style={[typography.number, styles.flex, { color: colors.text }]}>
+                    <SetBadge sets={group.sets} index={index} />
+                    <Text style={[typography.number, styles.flex, { color: item.isWarmup ? colors.subtleText : colors.text }]}>
                       {item.reps}
                       <Text style={{ color: colors.subtleText }}> × </Text>
                       {formatLoad(item.weightKg, item.bodyweight)}
                     </Text>
-                    <IntensityIndicator value={item.intensity} onChange={(intensity) => updateSet(item.id, { intensity })} />
+                    {item.rir !== undefined ? (
+                      <Text style={[typography.caption, { color: colors.subtleText }]}>{formatRir(item.rir)}</Text>
+                    ) : null}
+                    {item.isWarmup ? (
+                      <Text style={[typography.caption, { color: colors.subtleText }]}>Échauffement</Text>
+                    ) : (
+                      <IntensityIndicator value={item.intensity} onChange={(intensity) => updateSet(item.id, { intensity })} />
+                    )}
                     {isEditing ? <Ionicons name="create-outline" size={18} color={colors.primary} /> : null}
                   </Pressable>
                 ))}
@@ -634,6 +655,7 @@ export default function ExerciseDetailScreen({ route, navigation }: Props) {
 
       <Sheet visible={isAddSetModalVisible} onClose={closeAddSetModal} title="Nouvelle série" size="large">
         {renderLoadEditor(repsValue, setRepsValue, weightValue, setWeightValue, weightBodyweight, setWeightBodyweight)}
+        <SetEffortFields rir={rirValue} onRirChange={setRirValue} isWarmup={isWarmup} onWarmupChange={setIsWarmup} />
         <Button label="Valider la série" icon="checkmark" onPress={handleValidateSet} />
       </Sheet>
 
@@ -650,6 +672,12 @@ export default function ExerciseDetailScreen({ route, navigation }: Props) {
           editWeightBodyweight,
           setEditWeightBodyweight
         )}
+        <SetEffortFields
+          rir={editRirValue}
+          onRirChange={setEditRirValue}
+          isWarmup={editIsWarmup}
+          onWarmupChange={setEditIsWarmup}
+        />
         <Button label="Enregistrer" icon="checkmark" onPress={handleSaveSetEdition} />
         <Button label="Supprimer la série" icon="trash-outline" variant="plain" tone="danger" onPress={handleDeleteSet} />
       </Sheet>
@@ -713,7 +741,6 @@ const styles = StyleSheet.create({
     fontStyle: 'italic',
   },
   setRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: spacing.sm + 2 },
-  setIndex: { width: 26, height: 26, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
   footer: {
     paddingHorizontal: SCREEN_PADDING,
     paddingTop: spacing.md,
