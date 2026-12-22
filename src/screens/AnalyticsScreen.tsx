@@ -1,17 +1,21 @@
 import { useEffect, useMemo, useState } from 'react';
-import type { ReactNode } from 'react';
 import { ScrollView, StyleSheet, Text, View, Pressable } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { CompletedSeance, SetIntensity } from '../models';
-import type { ProfilStackParamList } from '../navigation/RootNavigator';
+import type { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
+import type { ProfilStackParamList, RootTabParamList } from '../navigation/RootNavigator';
 import { useProgramStore } from '../store/programStore';
-import { useWorkoutHistory } from '../hooks/useWorkoutHistory';
+import { useWorkingHistory } from '../hooks/useWorkoutHistory';
+import { workingSets } from '../utils/workoutHistory';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useThemeColors } from '../theme/useThemeColors';
 import { radius, SCREEN_PADDING, spacing, typography } from '../theme/tokens';
 import { formatInteger, formatRelativeDay, formatWeight } from '../utils/format';
 import { pluralize } from '../utils/confirm';
-import { EmptyState, ScreenHeader } from '../components/ui';
+import BarChart from '../components/analytics/BarChart';
+import MuscleAnalysis from '../components/analytics/MuscleAnalysis';
+import SectionCard from '../components/analytics/SectionCard';
+import { EmptyState, ScreenHeader, Segmented } from '../components/ui';
 
 type Props = NativeStackScreenProps<ProfilStackParamList, 'Analytics'>;
 
@@ -45,14 +49,6 @@ type ExerciseTrend = {
   bestWeightKg: number;
   bestReps: number;
   points: ExerciseTrendPoint[];
-};
-
-type BarDatum = {
-  key: string;
-  label: string;
-  value: number;
-  color?: string;
-  emphasized?: boolean;
 };
 
 type HorizontalDatum = {
@@ -252,69 +248,6 @@ function computeWeeklyVolumes(history: CompletedSeance[], exerciseFilter: string
     })) as WeeklyVolume[];
 }
 
-function BarChart({
-  data,
-  maxValue,
-  height = 120,
-  showValues = false,
-  showLabels = true,
-  minSlots = 6,
-  formatValue,
-}: {
-  data: BarDatum[];
-  maxValue: number;
-  height?: number;
-  showValues?: boolean;
-  showLabels?: boolean;
-  /** Nombre minimal de colonnes : avec peu de données, les barres restent à gauche à taille normale. */
-  minSlots?: number;
-  formatValue?: (value: number) => string;
-}) {
-  const colors = useThemeColors();
-  const hasEmphasis = data.some((item) => item.emphasized);
-  const slotWidth = `${100 / Math.max(minSlots, data.length)}%` as const;
-
-  return (
-    <View style={styles.chartRow}>
-      {data.map((item) => {
-        const ratio = maxValue > 0 ? item.value / maxValue : 0;
-        const barHeight = item.value > 0 ? Math.max(4, Math.round(ratio * height)) : 2;
-        const isDimmed = hasEmphasis && !item.emphasized;
-
-        return (
-          <View key={item.key} style={[styles.barColumn, { width: slotWidth }]}>
-            {showValues ? (
-              <Text
-                numberOfLines={1}
-                style={[styles.barValue, { color: item.value > 0 ? colors.text : 'transparent' }]}
-              >
-                {formatValue ? formatValue(item.value) : String(item.value)}
-              </Text>
-            ) : null}
-            <View style={[styles.barArea, { height }]}>
-              <View
-                style={[
-                  styles.barFill,
-                  {
-                    height: barHeight,
-                    backgroundColor: item.value > 0 ? (item.color ?? colors.primary) : colors.cardMuted,
-                    opacity: isDimmed ? 0.4 : 1,
-                  },
-                ]}
-              />
-            </View>
-            {showLabels ? (
-              <Text numberOfLines={1} style={[styles.barLabel, { color: colors.subtleText }]}>
-                {item.label}
-              </Text>
-            ) : null}
-          </View>
-        );
-      })}
-    </View>
-  );
-}
-
 function HorizontalBarList({
   data,
   maxValue,
@@ -347,20 +280,6 @@ function HorizontalBarList({
           </View>
         );
       })}
-    </View>
-  );
-}
-
-function SectionCard({ title, caption, children }: { title: string; caption?: string; children: ReactNode }) {
-  const colors = useThemeColors();
-
-  return (
-    <View style={[styles.sectionCard, { backgroundColor: colors.card }]}>
-      <View style={styles.sectionHeader}>
-        <Text style={[typography.headline, { color: colors.text }]}>{title}</Text>
-        {caption ? <Text style={[typography.caption, { color: colors.subtleText }]}>{caption}</Text> : null}
-      </View>
-      {children}
     </View>
   );
 }
@@ -405,8 +324,42 @@ function formatKg(value: number) {
   return `${formatInteger(value)} kg`;
 }
 
+type AnalyticsTab = 'muscles' | 'performance';
+
+const TAB_OPTIONS: { value: AnalyticsTab; label: string }[] = [
+  { value: 'muscles', label: 'Muscles' },
+  { value: 'performance', label: 'Performances' },
+];
+
 export default function AnalyticsScreen({ navigation }: Props) {
-  const history = useWorkoutHistory();
+  const colors = useThemeColors();
+  const [tab, setTab] = useState<AnalyticsTab>('muscles');
+
+  return (
+    <View style={[styles.container, { backgroundColor: colors.background }]}>
+      <ScreenHeader title="Statistiques" onBack={() => navigation.goBack()} />
+      <View style={styles.tabs}>
+        <Segmented options={TAB_OPTIONS} value={tab} onChange={setTab} />
+      </View>
+      {tab === 'muscles' ? (
+        <MuscleAnalysis
+          onOpenUnlinked={() =>
+            navigation.getParent<BottomTabNavigationProp<RootTabParamList>>()?.navigate('Seances', {
+              screen: 'UnlinkedExercises',
+              initial: false,
+            })
+          }
+        />
+      ) : (
+        <PerformanceStats />
+      )}
+    </View>
+  );
+}
+
+/** Records, volumes et régularité (échauffements exclus). */
+function PerformanceStats() {
+  const history = useWorkingHistory();
   const setLogs = useProgramStore((state) => state.setLogs);
   const colors = useThemeColors();
   const [period, setPeriod] = useState<PeriodFilter>('all');
@@ -657,7 +610,7 @@ export default function AnalyticsScreen({ navigation }: Props) {
     const now = new Date();
     const counts: Record<SetIntensity, number> = { faible: 0, modere: 0, intense: 0 };
 
-    setLogs.forEach((setItem) => {
+    workingSets(setLogs).forEach((setItem) => {
       if (exerciseFilter !== 'all' && getExerciseKey(setItem.exerciseName) !== exerciseFilter) {
         return;
       }
@@ -682,29 +635,9 @@ export default function AnalyticsScreen({ navigation }: Props) {
   };
 
   return (
-    <View style={[styles.container, { backgroundColor: colors.background }]}>
-      <ScreenHeader title="Statistiques" onBack={() => navigation.goBack()} />
-
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
         {/* Filtres */}
-        <View style={[styles.segmented, { backgroundColor: colors.cardMuted }]}>
-          {PERIOD_OPTIONS.map((option) => {
-            const active = period === option.value;
-            return (
-              <Pressable
-                key={option.value}
-                onPress={() => setPeriod(option.value)}
-                accessibilityRole="radio"
-                accessibilityState={{ selected: active }}
-                style={[styles.segment, active && [styles.segmentActive, { backgroundColor: colors.card }]]}
-              >
-                <Text style={[typography.captionStrong, { color: active ? colors.text : colors.subtleText }]}>
-                  {option.label}
-                </Text>
-              </Pressable>
-            );
-          })}
-        </View>
+        <Segmented options={PERIOD_OPTIONS} value={period} onChange={setPeriod} />
 
         {exerciseOptions.length > 1 ? (
           <ScrollView
@@ -962,40 +895,23 @@ export default function AnalyticsScreen({ navigation }: Props) {
           </>
         )}
       </ScrollView>
-    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: { flex: 1 },
+  tabs: { paddingHorizontal: SCREEN_PADDING, paddingBottom: spacing.md },
   flex: { flex: 1 },
   tabular: { fontVariant: ['tabular-nums'] },
   italic: { fontStyle: 'italic' },
   capitalize: { textTransform: 'capitalize' },
   scrollContent: { paddingHorizontal: SCREEN_PADDING, paddingBottom: spacing.xxl, gap: spacing.md },
-  segmented: { flexDirection: 'row', borderRadius: radius.md, padding: 3 },
-  segment: { flex: 1, alignItems: 'center', justifyContent: 'center', minHeight: 36, borderRadius: radius.sm },
-  segmentActive: {
-    shadowColor: '#000',
-    shadowOpacity: 0.08,
-    shadowRadius: 4,
-    shadowOffset: { width: 0, height: 1 },
-    elevation: 1,
-  },
   chipScroller: { marginHorizontal: -SCREEN_PADDING },
   chipRow: { gap: spacing.sm, paddingHorizontal: SCREEN_PADDING },
   chip: { borderRadius: radius.pill, paddingHorizontal: spacing.md, paddingVertical: spacing.sm },
-  sectionCard: { borderRadius: radius.lg, padding: spacing.lg, gap: spacing.md },
-  sectionHeader: { gap: 2 },
   kpiGrid: { flexDirection: 'row', gap: spacing.sm },
   kpiCard: { flex: 1, borderRadius: radius.lg, padding: spacing.md, gap: 2 },
   kpiValue: { fontSize: 18 },
-  chartRow: { flexDirection: 'row', alignItems: 'flex-end' },
-  barColumn: { alignItems: 'center', paddingHorizontal: 3 },
-  barArea: { width: '100%', justifyContent: 'flex-end', alignItems: 'center' },
-  barFill: { width: '100%', maxWidth: 28, borderRadius: 4 },
-  barValue: { fontSize: 10, fontWeight: '600', marginBottom: 4, fontVariant: ['tabular-nums'] },
-  barLabel: { fontSize: 10, marginTop: 4 },
   divider: { height: StyleSheet.hairlineWidth },
   hbarList: { gap: spacing.md },
   hbarItem: { gap: spacing.xs + 2 },

@@ -101,3 +101,10 @@ src/
 ```bash
 npx tsc --noEmit
 ```
+## Statistiques par muscle
+
+L'écran **Profil → Statistiques détaillées → Muscles** calcule tout sur l'appareil, sans connexion :
+
+- une série de travail compte 1 pour le muscle principal et 0,5 pour un muscle secondaire (réglable) ; échauffements, cardio et sauts sont exclus ;
+- les cibles par défaut dépendent du niveau et de l'objectif. Ce sont des repères de départ, modifiables muscle par muscle (`src/domain/volumeTargets.ts`) ;
+- « À améliorer » retient trois priorités au maximum. Les règles et leurs seuils sont dans `src/domain/improvements.ts`.

@@ -6,5 +6,6 @@ export { default as IconButton, type IconName } from './IconButton';
 export { default as LinkRow } from './LinkRow';
 export { default as ProgressBar } from './ProgressBar';
 export { default as ScreenHeader } from './ScreenHeader';
+export { default as Segmented } from './Segmented';
 export { default as Sheet } from './Sheet';
 export { default as Thumbnail } from './Thumbnail';

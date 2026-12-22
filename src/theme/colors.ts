@@ -19,6 +19,10 @@ export interface ThemeColors {
   overlay: string;
   /** Muscle secondaire sur le schéma du corps (le principal utilise `primary`). */
   muscleSecondary: string;
+  /** Volume d'un muscle par rapport à sa cible (paires vérifiées pour le daltonisme). */
+  volumeLow: string;
+  volumeOnTarget: string;
+  volumeHigh: string;
   /** Carte « inversée » (exercice déjà fait) : sombre en clair, claire en sombre. */
   inverseCard: string;
   onInverse: string;
@@ -47,6 +51,9 @@ export const LIGHT_COLORS: ThemeColors = {
   warning: '#D08A2E',
   overlay: 'rgba(0,0,0,0.4)',
   muscleSecondary: '#A5CDBE',
+  volumeLow: '#5B8FE0',
+  volumeOnTarget: '#1C7A50',
+  volumeHigh: '#DB7A1E',
   inverseCard: '#1E2120',
   onInverse: '#F4F3EF',
   onInverseSubtle: '#A9AEAB',
@@ -71,6 +78,9 @@ export const DARK_COLORS: ThemeColors = {
   warning: '#E3A452',
   overlay: 'rgba(0,0,0,0.6)',
   muscleSecondary: '#3F7A64',
+  volumeLow: '#4F83E3',
+  volumeOnTarget: '#35A97C',
+  volumeHigh: '#D17F28',
   inverseCard: '#F1F2EF',
   onInverse: '#16181A',
   onInverseSubtle: '#5E6461',

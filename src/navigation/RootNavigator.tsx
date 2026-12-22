@@ -1,4 +1,4 @@
-import { DarkTheme, DefaultTheme, NavigationContainer, type LinkingOptions } from '@react-navigation/native';
+import { DarkTheme, DefaultTheme, NavigationContainer, type LinkingOptions, type NavigatorScreenParams } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import Ionicons from '@expo/vector-icons/Ionicons';
@@ -17,7 +17,7 @@ import { useThemeStore } from '../store/themeStore';
 import { DARK_COLORS, LIGHT_COLORS } from '../theme/colors';
 
 export type RootTabParamList = {
-  Seances: undefined;
+  Seances: NavigatorScreenParams<SeancesStackParamList> | undefined;
   Nutrition: undefined;
   Profil: undefined;
 };
