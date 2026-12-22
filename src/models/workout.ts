@@ -47,10 +47,36 @@ export interface ExerciseDefinition {
   notes?: string;
 }
 
+/** Ce qui est prévu pour un exercice (créé par le coach). */
+export interface Prescription {
+  sets: number;
+  repMin: number;
+  repMax: number;
+  /** Répétitions en réserve visées. */
+  rir: number;
+  restSeconds: number;
+}
+
+/** Ajustement appliqué à toutes les séances d'une semaine de programme. */
+export interface PlanWeek {
+  rirDelta: number;
+  setFactor: number;
+  loadFactor: number;
+  /** Semaine volontairement plus légère. */
+  isDeload?: boolean;
+}
+
+export interface ProgramPlan {
+  startDateKey: string; // YYYY-MM-DD
+  weeks: PlanWeek[];
+}
+
 export interface Exercise extends ExerciseDefinition {
   id: string;
   /** Exercice du catalogue ; absent pour un exercice personnalisé non rattaché. */
   catalogId?: string;
+  /** Absent pour un exercice ajouté à la main. */
+  prescription?: Prescription;
 }
 
 export interface Seance {
@@ -71,6 +97,8 @@ export interface Program {
   subtitle?: string;
   imageUri?: string;
   seances: Seance[];
+  /** Progression semaine par semaine d'un programme créé par le coach. */
+  plan?: ProgramPlan;
 }
 
 // --- Vue « historique » : calculée à partir des SetLog (voir utils/workoutHistory.ts) ---
