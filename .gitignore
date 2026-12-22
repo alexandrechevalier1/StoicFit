@@ -47,3 +47,6 @@ modules/*/android/.cxx/
 
 # logs
 *.log
+
+# images d'exercices : droits non établis, à ne pas publier (voir CREDITS.md)
+/assets/exercises/

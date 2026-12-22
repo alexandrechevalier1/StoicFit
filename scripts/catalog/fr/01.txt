@@ -1,0 +1,304 @@
+# id|famille|nom|étape~étape~étape
+3_4_Sit-Up|CR|Relevé de buste aux trois quarts|Allonge-toi, genoux pliés et pieds bloqués, mains près de la tête.~Enroule puis relève le buste vers les genoux jusqu'à la verticale.~Redescends aux trois quarts seulement, sans reposer le dos.
+Ab_Crunch_Machine|CR|Crunch à la machine|Assieds-toi, pieds sous les boudins, mains sur les poignées hautes, coudes à 90°.~Enroule le buste en relevant les jambes, en soufflant.~Reviens lentement sans relâcher la charge.
+Ab_Roller|PL|Roulette abdominale à genoux|À genoux, tiens la roulette devant toi, bras tendus.~Fais-la rouler lentement vers l'avant en gardant le corps gainé.~Reviens en tirant avec les abdos, sans creuser le dos.
+Advanced_Kettlebell_Windmill|TW|Moulin kettlebell avancé, main dans le dos|Amène la kettlebell au-dessus de la tête, bras verrouillé, l'autre main dans le dos.~Tourne les pieds à 45° et pousse la hanche du côté chargé.~Descends le plus bas possible, marque un arrêt puis remonte.
+Air_Bike|TW|Crunch bicyclette|Allongé, bas du dos plaqué au sol, mains près de la tête, épaules décollées.~Pédale lentement en rapprochant le coude du genou opposé.~Alterne sans tirer sur la nuque.
+Alternate_Hammer_Curl|BI|Curl marteau alterné|Debout, un haltère dans chaque main, paumes vers le corps, coudes serrés.~Monte un haltère jusqu'à l'épaule sans bouger le bras.~Redescends lentement puis change de côté.
+Alternate_Heel_Touchers|TW|Touchers de talons alternés|Allongé, genoux pliés, pieds écartés, bras le long du corps.~Décolle les épaules et incline-toi pour toucher le talon droit.~Reviens au centre et touche le talon gauche.
+Alternate_Incline_Dumbbell_Curl|BI|Curl incliné alterné aux haltères|Assis sur un banc incliné, un haltère dans chaque main, bras pendants.~Monte un haltère en tournant la paume vers le haut, coude fixe.~Redescends lentement puis change de bras.
+Alternate_Leg_Diagonal_Bound|JU|Bonds diagonaux alternés|Debout, un pied légèrement devant l'autre.~Pousse sur la jambe avant et monte le genou opposé en bondissant en diagonale.~Amortis et enchaîne de l'autre côté.
+Alternating_Cable_Shoulder_Press|VP|Développé épaules alterné à la poulie|Poulies en bas, poignées à hauteur d'épaules, paumes vers l'avant.~Pousse un bras au-dessus de la tête, buste droit.~Redescends et pousse de l'autre côté.
+Alternating_Deltoid_Raise|LR|Élévations frontales et latérales alternées|Debout, haltères le long du corps, coudes légèrement fléchis.~Monte les bras devant toi à hauteur d'épaules, puis redescends.~À la répétition suivante, monte-les sur les côtés, sans élan.
+Alternating_Floor_Press|HP|Développé au sol alterné aux kettlebells|Allongé au sol, deux kettlebells bras tendus au-dessus de la poitrine.~Descends une kettlebell pendant que l'autre reste verrouillée.~Pousse puis change de côté.
+Alternating_Hang_Clean|OL|Épaulé suspendu alterné aux kettlebells|Deux kettlebells en main, hanches en arrière, regard devant.~Monte une kettlebell à l'épaule en poussant avec les jambes et les hanches.~Redescends-la en suspension pendant que l'autre monte.
+Alternating_Kettlebell_Press|VP|Développé épaules alterné aux kettlebells|Amène deux kettlebells aux épaules.~Pousse l'une au-dessus de la tête, paume vers l'avant.~Redescends et pousse aussitôt l'autre.
+Alternating_Kettlebell_Row|RW|Rowing alterné aux kettlebells|Penché, dos plat, genoux souples, une kettlebell dans chaque main.~Tire une kettlebell vers le ventre en serrant l'omoplate.~Redescends puis change de côté.
+Alternating_Renegade_Row|RW|Rowing en planche aux kettlebells|En position de pompe, mains sur deux kettlebells, pieds écartés.~Appuie sur l'une et tire l'autre vers les côtes, sans tourner le bassin.~Repose puis change de côté.
+Anti-Gravity_Press|VP|Développé à plat ventre sur banc incliné|À plat ventre sur un banc incliné, barre ramenée près de la poitrine.~Pousse la barre devant ta tête en tendant les coudes.~Reviens en gardant les bras parallèles au sol.
+Aqua_Jogging|CO|Course en eau profonde|Tiens-toi droit en eau profonde, avec une ceinture de flottaison si besoin.~Monte les genoux et balance les bras comme en courant.~Garde une cadence régulière sans toucher le fond.
+Arnold_Dumbbell_Press|VP|Développé Arnold|Assis, haltères devant le haut de la poitrine, paumes vers toi.~Pousse en tournant les paumes vers l'avant jusqu'aux bras tendus.~Redescends en refaisant la rotation inverse.
+Around_The_Worlds|FL|Tour du monde aux haltères|Allongé sur un banc, haltères près des cuisses, paumes vers le plafond.~Décris un grand arc de cercle jusqu'au-dessus de la tête, coudes souples.~Reviens par le même chemin.
+Assault_Runner|CO|Tapis de course incurvé|Monte sur le tapis non motorisé et démarre par des pas courts.~Pousse le sol vers l'arrière sous tes hanches pour accélérer.~Garde le buste droit et évite les trop grandes foulées.
+Atlas_Stone_Trainer|CY|Simulateur de pierre d'Atlas|Debout au-dessus de la charge, enroule les bras autour, hanches fléchies.~Tire jusqu'au-dessus des genoux et cale la charge sur les cuisses.~Reprends-la haut et redresse-toi en poussant les hanches.
+Atlas_Stones|CY|Pierre d'Atlas|Pierre entre les pieds, enroule les bras et glisse les doigts dessous.~Décolle-la en poussant dans les jambes et pose-la sur les cuisses.~Serre-la contre toi et tends les hanches pour la charger.
+Axle_Deadlift|HI|Soulevé de terre à la barre épaisse|Barre épaisse au-dessus des pieds, prise à largeur d'épaules.~Inspire, baisse les hanches, dos plat et poitrine haute.~Pousse dans les talons et redresse-toi, barre près du corps.
+Back_Flyes_-_With_Bands|RD|Oiseau debout à l'élastique|Élastique autour d'un poteau, une poignée dans chaque main, bras tendus devant.~Ouvre les bras vers l'arrière en serrant les omoplates.~Reviens lentement en gardant la tension.
+Backward_Drag|CY|Traction de traîneau à reculons|Charge le traîneau et tiens les sangles, penché en arrière.~Recule par petits pas en poussant dans les jambes.~Avance vite et régulièrement sur la distance prévue.
+Backward_Medicine_Ball_Throw|TH|Lancer arrière de médecine-ball|Ballon entre les jambes, dos au partenaire ou à un mur.~Descends en squat puis détends-toi complètement.~Lance le ballon par-dessus la tête.
+Balance_Board|CA|Équilibre sur planche|Pose la planche sur un sol dégagé, près d'un appui.~Monte dessus et cherche l'équilibre, genoux souples.~Tiens aussi longtemps que prévu.
+Ball_Leg_Curl|LC|Leg curl sur ballon|Allongé sur le dos, chevilles sur le ballon, bassin décollé.~Plie les genoux pour ramener le ballon vers toi.~Marque un arrêt puis retends les jambes, bassin haut.
+Band_Assisted_Pull-Up|PU|Tractions assistées à l'élastique|Fixe l'élastique à la barre et place un genou dans la boucle.~Tire-toi vers le haut, coudes vers les côtes, menton au-dessus de la barre.~Redescends en contrôlant, sans balancer.
+Band_Good_Morning|HI|Good morning à l'élastique|Debout sur l'élastique, l'autre bout derrière la nuque.~Penche-toi en reculant les hanches, dos plat.~Redresse-toi en poussant les hanches vers l'avant.
+Band_Good_Morning_Pull_Through|HI|Good morning à l'élastique ancré|Élastique fixé à un poteau et passé derrière la nuque.~Recule les hanches et penche-toi à 90°, genoux à peine fléchis.~Reviens debout en poussant les hanches.
+Band_Hip_Adductions|AD|Adduction de hanche à l'élastique|Élastique ancré sur le côté et passé à la cheville.~Jambe tendue, déplace-la latéralement contre la résistance.~Reviens lentement puis change de côté.
+Band_Pull_Apart|RD|Écartés d'élastique|Bras tendus devant toi, élastique entre les mains.~Écarte les mains jusqu'à toucher la poitrine avec l'élastique.~Marque un arrêt et reviens en contrôlant.
+Band_Skull_Crusher|TR|Extension triceps allongé à l'élastique|Allongé sur un banc, élastique ancré derrière la tête, coudes vers le plafond.~Tends les bras sans bouger les coudes.~Marque un arrêt puis reviens.
+Barbell_Ab_Rollout|PL|Déroulé abdominal à la barre, jambes tendues|En position de pompe, mains sur une barre légèrement chargée.~Lève les hanches en ramenant la barre vers tes pieds.~Repars vers l'avant lentement, abdos serrés.
+Barbell_Ab_Rollout_-_On_Knees|PL|Déroulé abdominal à la barre, à genoux|À genoux, mains sur une barre légèrement chargée.~Fais rouler la barre vers l'avant en allongeant le corps.~Reviens avec les abdos, sans creuser le dos.
+Barbell_Bench_Press_-_Medium_Grip|HP|Développé couché barre|Allongé, omoplates serrées, prise moyenne, barre au-dessus de la poitrine.~Descends en contrôlant jusqu'au milieu de la poitrine.~Pousse jusqu'aux bras tendus en soufflant.
+Barbell_Curl|BI|Curl barre|Debout, prise paumes vers l'avant à largeur d'épaules, coudes serrés.~Monte la barre jusqu'aux épaules sans bouger les coudes.~Redescends lentement.
+Barbell_Curls_Lying_Against_An_Incline|BI|Curl barre à plat ventre sur banc incliné|À plat ventre contre un banc incliné, bras pendants avec la barre.~Monte la barre en serrant les biceps, bras fixes.~Redescends lentement.
+Barbell_Deadlift|HI|Soulevé de terre|Barre au-dessus du milieu des pieds, prise à largeur d'épaules, dos plat.~Pousse le sol avec les jambes puis tends les hanches.~Garde la barre près du corps et repose en contrôlant.
+Barbell_Full_Squat|SQ|Squat complet à la barre|Barre sur le haut du dos, pieds à largeur d'épaules, dans une cage.~Descends aussi bas que possible en gardant le dos droit.~Remonte en poussant dans tout le pied.
+Barbell_Glute_Bridge|HT|Pont fessier à la barre|Allongé au sol, barre protégée posée sur les hanches, genoux pliés.~Pousse dans les talons pour monter le bassin.~Serre les fessiers en haut puis redescends.
+Barbell_Guillotine_Bench_Press|HP|Développé couché à la guillotine|Prise moyenne, barre au-dessus du cou ; charge légère et pareur obligatoires.~Descends lentement jusqu'à quelques centimètres du cou.~Pousse avec les pectoraux jusqu'aux bras tendus.
+Barbell_Hack_Squat|SQ|Hack squat à la barre|Debout, barre tenue derrière les jambes, pieds à largeur d'épaules.~Descends, dos droit, jusqu'aux cuisses parallèles au sol.~Remonte en poussant dans les talons.
+Barbell_Hip_Thrust|HT|Hip thrust à la barre|Haut du dos contre un banc, barre protégée sur les hanches.~Pousse dans les pieds pour monter le bassin à l'horizontale.~Serre les fessiers puis redescends en contrôlant.
+Barbell_Incline_Bench_Press_-_Medium_Grip|HP|Développé incliné barre|Allongé sur un banc incliné, prise moyenne, bras tendus.~Descends la barre jusqu'au haut de la poitrine.~Pousse en soufflant jusqu'aux bras tendus.
+Barbell_Incline_Shoulder_Raise|HP|Élévation d'épaules à la barre sur banc incliné|Sur un banc incliné, barre au-dessus de toi, bras tendus.~Pousse les épaules vers le haut sans plier les coudes.~Reviens lentement.
+Barbell_Lunge|LU|Fentes à la barre|Barre sur le haut du dos, buste droit.~Fais un grand pas en avant et descends le genou arrière près du sol.~Pousse sur le talon avant pour revenir, puis alterne.
+Barbell_Rear_Delt_Row|RW|Rowing barre pour l'arrière d'épaule|Penché à l'horizontale, dos plat, prise très large.~Tire la barre vers le haut de la poitrine, coudes écartés.~Redescends lentement.
+Barbell_Rollout_from_Bench|PL|Déroulé à la barre depuis un banc|À genoux sur un banc, mains sur une barre posée au sol.~Fais rouler la barre vers l'avant, bras tendus.~Va le plus loin possible sans creuser le dos, puis reviens.
+Barbell_Seated_Calf_Raise|CA|Mollets assis à la barre|Assis, avant-pieds sur une cale, barre protégée sur les cuisses.~Monte sur la pointe des pieds le plus haut possible.~Marque un arrêt puis descends les talons.
+Barbell_Shoulder_Press|VP|Développé militaire assis à la barre|Assis dos calé, barre à hauteur d'épaules, paumes vers l'avant.~Pousse au-dessus de la tête jusqu'aux bras tendus.~Redescends lentement aux épaules.
+Barbell_Shrug|SH|Shrugs à la barre|Debout, barre devant les cuisses, bras tendus.~Monte les épaules vers les oreilles.~Marque un arrêt puis redescends, sans rouler les épaules.
+Barbell_Shrug_Behind_The_Back|SH|Shrugs à la barre derrière le dos|Debout, barre tenue derrière les cuisses.~Monte les épaules le plus haut possible.~Marque un arrêt puis redescends lentement.
+Barbell_Side_Bend|TW|Flexion latérale à la barre|Debout, barre légère sur le haut du dos.~Incline le buste sur le côté, sans te pencher en avant.~Marque un arrêt, remonte et change de côté.
+Barbell_Side_Split_Squat|LU|Fente latérale à la barre|Barre sur le haut du dos, pieds très écartés, une pointe vers l'extérieur.~Descends du côté de cette jambe, l'autre presque tendue.~Pousse pour revenir, puis change de côté.
+Barbell_Squat|SQ|Squat barre|Barre sur le haut du dos, pieds à largeur d'épaules, pointes un peu ouvertes.~Descends hanches en arrière jusqu'aux cuisses parallèles au sol.~Remonte en poussant dans les talons, poitrine haute.
+Barbell_Squat_To_A_Bench|SQ|Squat barre sur banc|Place un banc derrière toi, barre sur le haut du dos.~Recule les hanches et descends jusqu'à effleurer le banc.~Remonte sans t'asseoir ni rebondir.
+Barbell_Step_Ups|LU|Montées sur banc à la barre|Barre sur le haut du dos, face à une plateforme stable.~Pose un pied entier dessus et monte en poussant dans le talon.~Redescends en contrôlant puis change de jambe.
+Barbell_Walking_Lunge|LU|Fentes marchées à la barre|Barre sur le haut du dos, pieds à largeur de hanches.~Avance d'un grand pas et descends le genou arrière près du sol.~Pousse sur le talon avant et enchaîne avec l'autre jambe.
+Battling_Ropes|CO|Cordes ondulatoires|Debout face à la corde ancrée, une extrémité dans chaque main.~Lève et abaisse les bras rapidement en alternance.~Garde les genoux souples et le buste gainé.
+Bear_Crawl_Sled_Drags|CY|Marche de l'ours avec traîneau|Harnais attaché au traîneau, mains au sol, dos plat.~Avance en poussant dans les jambes en alternance.~Aide-toi des mains pour l'équilibre.
+Bench_Dips|DI|Dips sur banc|Mains au bord d'un banc derrière toi, jambes allongées devant.~Descends en pliant les coudes jusqu'à 90° environ.~Remonte avec les triceps, dos près du banc.
+Bench_Jump|JU|Saut par-dessus un banc|Debout face à un banc bas, pieds à largeur d'épaules.~Fléchis légèrement puis saute par-dessus en t'aidant des bras.~Atterris genoux fléchis, retourne-toi et recommence.
+Bench_Press_-_Powerlifting|HP|Développé couché style force athlétique|Omoplates serrées, dos cambré, pieds bien ancrés sous toi.~Descends la barre vers le bas de la poitrine, coudes rentrés.~Pousse fort en gardant tout le corps contracté.
+Bench_Press_-_With_Bands|HP|Développé couché à l'élastique|Élastique fixé sous le banc, poignées à largeur d'épaules, paumes vers l'avant.~Descends les mains jusqu'à 90° aux coudes.~Pousse avec les pectoraux jusqu'aux bras tendus.
+Bench_Press_with_Chains|HP|Développé couché avec chaînes|Règle les chaînes de chaque côté, omoplates serrées, pieds ancrés.~Descends la barre, une partie des chaînes se pose au sol.~Pousse en accélérant jusqu'en haut.
+Bench_Sprint|JU|Changements de pied rapides sur banc|Un pied au sol, l'autre posé sur un banc ou une caisse.~Pousse sur le pied surélevé pour changer d'appui en l'air.~Atterris sur l'autre pied et enchaîne.
+Bent-Arm_Barbell_Pullover|PO|Pull-over barre bras fléchis|Allongé, barre au-dessus de la poitrine, coudes fléchis.~Descends la barre en arc derrière la tête jusqu'à l'étirement.~Reviens par le même arc.
+Bent-Arm_Dumbbell_Pullover|PO|Pull-over haltère bras fléchis|Haut du dos en travers d'un banc, haltère tenu à deux mains au-dessus de la poitrine.~Descends-le derrière la tête, coudes fléchis.~Reviens en gardant les hanches basses.
+Bent-Knee_Hip_Raise|LG|Relevé de bassin genoux pliés|Allongé, bras le long du corps, genoux pliés, pieds décollés.~Ramène les genoux vers toi en enroulant le bassin.~Redescends sans poser les pieds.
+Bent_Over_Barbell_Row|RW|Rowing barre|Penché presque à l'horizontale, dos plat, prise paumes vers toi.~Tire la barre vers le ventre en serrant les omoplates.~Redescends en contrôlant, buste immobile.
+Bent_Over_Dumbbell_Rear_Delt_Raise_With_Head_On_Bench|RD|Oiseau haltères, tête appuyée sur le banc|Penché, front posé sur un banc incliné, haltères pendants.~Ouvre les bras sur les côtés jusqu'à l'horizontale.~Redescends lentement.
+Bent_Over_Low-Pulley_Side_Lateral|RD|Oiseau unilatéral à la poulie basse|Penché, une main en appui sur la cuisse, poignée basse dans l'autre.~Lève le bras sur le côté jusqu'à l'horizontale.~Redescends lentement puis change de côté.
+Bent_Over_One-Arm_Long_Bar_Row|RW|Rowing landmine à un bras|Barre calée dans un angle, penché, dos plat, une main derrière les disques.~Tire vers la poitrine, coude près du corps.~Redescends sans toucher le sol.
+Bent_Over_Two-Arm_Long_Bar_Row|RW|Rowing T-bar libre|Barre calée dans un angle, penché, dos plat, deux mains derrière les disques.~Tire vers la poitrine en serrant les omoplates.~Redescends en contrôlant.
+Bent_Over_Two-Dumbbell_Row|RW|Rowing haltères buste penché|Penché, dos plat, haltères en main, paumes vers toi.~Tire les coudes vers l'arrière en serrant les omoplates.~Redescends lentement.
+Bent_Over_Two-Dumbbell_Row_With_Palms_In|RW|Rowing haltères prise neutre|Penché, dos plat, haltères paumes face à face.~Tire vers les côtes, coudes près du corps.~Redescends lentement.
+Bent_Press|VP|Bent press à la kettlebell|Kettlebell à l'épaule, regard fixé dessus.~Incline-toi du côté opposé en tendant le bras chargé.~Redresse-toi avec la charge au-dessus de la tête.
+Bicycling|CO|Vélo en extérieur|Règle la selle à ta hauteur.~Pédale avec une cadence régulière, dos relâché.~Ajuste les vitesses au terrain et à l'effort voulu.
+Bicycling_Stationary|CO|Vélo stationnaire|Règle la selle à ta hauteur et choisis un programme.~Pédale à cadence régulière.~Ajuste la résistance selon l'effort voulu.
+Board_Press|HP|Développé couché avec planches|Planches posées sur la poitrine, omoplates serrées, pieds ancrés.~Descends la barre jusqu'aux planches et marque un arrêt.~Pousse jusqu'aux bras tendus.
+Body-Up|PS|Planche vers appui sur les mains|En planche sur les avant-bras, corps droit.~Appuie sur les paumes et tends les coudes pour monter.~Redescends lentement sur les avant-bras.
+Body_Tricep_Press|TR|Extension triceps au poids du corps à la barre|Barre fixe à hauteur de poitrine, corps incliné, bras tendus.~Plie les coudes pour rapprocher la tête de la barre.~Repousse-toi avec les triceps, corps droit.
+Bodyweight_Flyes|FL|Écartés au poids du corps sur barres EZ|En position de pompe, mains sur deux barres EZ qui roulent.~Écarte lentement les mains, corps gainé.~Ramène-les avec les pectoraux.
+Bodyweight_Mid_Row|RW|Rowing suspendu à la barre fixe|Suspendu, jambes passées par-dessus l'appareil, corps incliné.~Tire en serrant les omoplates jusqu'à toucher l'appareil.~Marque un arrêt puis redescends.
+Bodyweight_Squat|SQ|Squat au poids du corps|Debout, pieds à largeur d'épaules.~Recule les hanches et descends le plus bas possible.~Remonte, poitrine haute et genoux vers l'extérieur.
+Bodyweight_Walking_Lunge|LU|Fentes marchées au poids du corps|Debout, mains sur les hanches.~Avance d'un grand pas et descends le genou arrière près du sol.~Pousse sur le talon avant et enchaîne.
+Bosu_Ball_Cable_Crunch_With_Side_Bends|TW|Crunch à la poulie sur Bosu avec inclinaisons|Allongé sur un Bosu entre deux poulies basses, une poignée dans chaque main.~Enroule le buste puis incline-toi d'un côté et de l'autre.~Reviens lentement en gardant les abdos serrés.
+Bottoms-Up_Clean_From_The_Hang_Position|OL|Épaulé kettlebell tête en bas|Debout, kettlebell dans une main.~Balance-la en arrière puis ramène-la à l'épaule, boule vers le haut.~Serre fort la poignée pour la stabiliser.
+Bottoms_Up|LG|Relevé de bassin jambes tendues|Allongé sur le dos, bras le long du corps.~Ramène les genoux puis tends les jambes vers le plafond en décollant le bassin.~Marque un arrêt puis redescends.
+Box_Jump_Multiple_Response|JU|Sauts sur caisse enchaînés|Face à une caisse stable, genoux souples.~Saute à pieds joints dessus en t'aidant des bras.~Redescends et enchaîne aussitôt.
+Box_Skip|JU|Bonds alternés sur caisses|Plusieurs caisses alignées à environ 2,5 m d'écart.~Pousse sur la jambe arrière pour monter sur la première caisse.~Rebondis avec l'autre jambe et passe à la suivante.
+Box_Squat|SQ|Box squat|Barre sur le haut du dos, caisse à hauteur de parallèle derrière toi.~Recule les hanches et assieds-toi en contrôlant, sans relâcher.~Remonte fort en poussant les genoux vers l'extérieur.
+Box_Squat_with_Bands|SQ|Box squat avec élastiques|Fixe solidement les élastiques à la barre, caisse derrière toi.~Assieds-toi en contrôlant, dos serré.~Remonte en accélérant contre la tension.
+Box_Squat_with_Chains|SQ|Box squat avec chaînes|Règle les chaînes pour que quelques maillons touchent le sol en haut.~Assieds-toi en contrôlant sur la caisse.~Remonte en accélérant.
+Bradford_Rocky_Presses|VP|Développé Bradford assis|Assis, barre à hauteur d'épaules, paumes vers l'avant.~Pousse juste au-dessus de la tête et passe la barre derrière la nuque.~Repasse devant ; garde une charge légère.
+Burpees|CO|Burpees|Debout, accroupis-toi et pose les mains au sol.~Lance les pieds en arrière, fais une pompe, ramène les pieds.~Saute bras levés et atterris en souplesse.
+Butt-Ups|PL|Planche avec montée de bassin|En planche sur les avant-bras, dos légèrement arrondi.~Monte les fessiers vers le plafond en serrant les abdos.~Redescends lentement à la planche.
+Butt_Kicks|CO|Talons-fesses|Debout, pieds à largeur de hanches.~Trottine sur place en ramenant les talons vers les fessiers.~Garde les genoux vers le bas et une cadence rapide.
+Butt_Lift_Bridge|HT|Pont fessier|Allongé sur le dos, genoux pliés, pieds à largeur d'épaules.~Pousse dans les talons pour décoller le bassin.~Serre une seconde en haut puis redescends.
+Butterfly|FL|Pec deck (butterfly)|Assis, dos plaqué contre le dossier, poignées en main.~Rapproche les bras devant toi en serrant les pectoraux.~Reviens lentement jusqu'à l'étirement.
+Cable_Chest_Press|HP|Développé pectoraux à la poulie|Assis, poignées en main, coudes à 90°, poitrine haute.~Pousse droit devant toi, omoplates serrées.~Marque un arrêt puis reviens.
+Cable_Crossover|FL|Écarté poulie vis-à-vis|Poulies hautes, un pas en avant, buste légèrement penché.~Rapproche les mains devant toi en arc, coudes souples.~Reviens lentement jusqu'à l'étirement.
+Cable_Crunch|CR|Crunch à la poulie haute|À genoux sous la poulie, corde près du visage.~Enroule le buste, coudes vers les cuisses, hanches fixes.~Reviens lentement.
+Cable_Deadlifts|HI|Soulevé de terre à la poulie|Entre deux poulies basses, descends saisir les poignées, dos plat.~Pousse dans les talons pour te redresser.~Redescends en gardant la poitrine haute.
+Cable_Hammer_Curls_-_Rope_Attachment|BI|Curl marteau à la corde|Face à la poulie basse, corde en prise neutre, coudes au corps.~Monte les mains vers les épaules sans bouger les coudes.~Redescends lentement.
+Cable_Hip_Adduction|AD|Adduction de hanche à la poulie|Sangle à la cheville côté poulie, tiens-toi au montant.~Ramène la jambe devant l'autre, genou tendu.~Reviens lentement puis change de jambe.
+Cable_Incline_Pushdown|PO|Pull-over à la poulie sur banc incliné|Allongé sur un banc incliné dos à la poulie haute, barre en main.~Bras tendus, abaisse la barre en arc vers les cuisses.~Laisse-la remonter lentement au-dessus de la tête.
+Cable_Incline_Triceps_Extension|TR|Extension triceps à la poulie sur banc incliné|Sur un banc incliné dos à la poulie haute, prise serrée, coudes rentrés.~Tends les avant-bras sans bouger les bras.~Reviens lentement.
+Cable_Internal_Rotation|RO|Rotation interne à la poulie|Assis de côté, coude au corps plié à 90°, poignée en main.~Tourne l'avant-bras vers le ventre.~Reviens lentement, coude immobile.
+Cable_Iron_Cross|FL|Croix de fer à la poulie|Entre deux poulies hautes, bras tendus en T.~Abaisse les bras le long du corps, coudes tendus.~Marque un arrêt puis remonte lentement.
+Cable_Judo_Flip|TW|Projection de judo à la poulie|De côté à la poulie basse, corde tenue à deux mains, appuis larges.~Tourne le buste en passant la corde par-dessus l'épaule.~Reviens en contrôlant puis change de côté.
+Cable_Lying_Triceps_Extension|TR|Extension triceps allongé à la poulie|Allongé, barre de la poulie basse en prise serrée, bras tendus.~Descends la barre vers le front, coudes fixes.~Tends les bras avec les triceps.
+Cable_One_Arm_Tricep_Extension|TR|Extension triceps à un bras à la poulie|Face à la poulie haute, poignée paume vers le haut, coude au corps.~Tends le bras vers le bas.~Remonte lentement sans bouger le coude.
+Cable_Preacher_Curl|BI|Curl pupitre à la poulie|Assis au pupitre devant la poulie basse, bras posés sur le support.~Monte la barre vers les épaules.~Redescends lentement jusqu'à la quasi-extension.
+Cable_Rear_Delt_Fly|RD|Oiseau debout à la poulie haute|Poignées croisées, main droite sur la poulie gauche et inversement.~Ouvre les bras vers l'arrière, presque tendus.~Marque un arrêt puis reviens.
+Cable_Reverse_Crunch|LG|Crunch inversé à la poulie|Allongé, sangles aux chevilles reliées à la poulie basse, genoux à 90°.~Ramène les genoux vers la poitrine en décollant le bassin.~Reviens lentement.
+Cable_Rope_Overhead_Triceps_Extension|TR|Extension triceps nuque à la corde, bras à la verticale|Corde sur la poulie basse, mains au-dessus de la tête, coudes serrés.~Descends la corde derrière la tête.~Tends les bras sans écarter les coudes.
+Cable_Rope_Rear-Delt_Rows|RW|Rowing à la corde pour l'arrière d'épaule|Assis à la poulie basse, corde en main, coudes ouverts.~Tire vers le haut de la poitrine.~Reviens lentement, dos immobile.
+Cable_Russian_Twists|TW|Russian twist à la poulie sur ballon|Dos sur un ballon, poignée tenue bras tendus au-dessus de la poitrine.~Tourne le buste à l'opposé de la poulie, hanches hautes.~Reviens en contrôlant puis change de côté.
+Cable_Seated_Crunch|CR|Crunch assis à la poulie|Assis dos à la poulie haute, corde posée sur les épaules.~Enroule le buste, coudes vers les cuisses.~Reviens lentement, hanches fixes.
+Cable_Seated_Lateral_Raise|RD|Oiseau assis à la poulie basse|Assis entre deux poulies basses, buste penché sur les cuisses, poignées croisées.~Ouvre les bras sur les côtés jusqu'à l'horizontale.~Redescends lentement.
+Cable_Shoulder_Press|VP|Développé épaules à la poulie|Entre deux poulies basses, poignées à hauteur d'épaules.~Pousse au-dessus de la tête, buste droit.~Marque un arrêt puis redescends.
+Cable_Shrugs|SH|Shrugs à la poulie|Debout près de la poulie basse, barre devant toi, bras tendus.~Monte les épaules vers les oreilles.~Marque un arrêt puis redescends.
+Cable_Wrist_Curl|WR|Flexion des poignets à la poulie|Assis, avant-bras sur les cuisses, barre paumes vers le haut.~Enroule les poignets vers le haut.~Marque un arrêt puis descends lentement.
+Calf-Machine_Shoulder_Shrug|SH|Shrugs à la machine à mollets|Épaules sous les coussins, bras le long du corps.~Monte les épaules vers les oreilles.~Tiens une seconde puis redescends.
+Calf_Press|CA|Extension des mollets à la machine|Assis, avant-pieds sur la plateforme, jambes presque tendues.~Pousse avec la pointe des pieds le plus loin possible.~Reviens jusqu'à l'étirement.
+Calf_Press_On_The_Leg_Press_Machine|CA|Mollets à la presse à cuisses|Jambes tendues sans verrouiller, avant-pieds au bas de la plateforme.~Pousse avec la pointe des pieds.~Reviens lentement jusqu'à l'étirement, sécurités en place.
+Calf_Raise_On_A_Dumbbell|CA|Mollets debout sur haltère|Tiens un appui solide, avant-pied sur la poignée d'un haltère.~Monte en faisant rouler le pied par-dessus la poignée.~Redescends jusqu'à l'étirement.
+Calf_Raises_-_With_Bands|CA|Mollets debout à l'élastique|Avant-pieds sur l'élastique, poignées à hauteur d'épaules.~Monte sur la pointe des pieds.~Marque un arrêt puis redescends.
+Car_Deadlift|CY|Soulevé de voiture|Place-toi entre les poignées, pieds à largeur de hanches.~Inspire, baisse les hanches, dos plat.~Pousse dans les talons pour te redresser.
+Car_Drivers|LR|Volant au disque|Debout, disque tenu à deux mains, bras tendus devant.~Tourne-le d'un côté comme un volant.~Tourne ensuite complètement de l'autre côté.
+Carioca_Quick_Step|CO|Pas croisés rapides (carioca)|En position athlétique, regard devant.~Déplace-toi de côté en croisant un pied derrière puis en montant le genou.~Garde les pieds orientés vers l'avant.
+Catch_and_Overhead_Throw|TH|Réception et lancer de médecine-ball au-dessus de la tête|Face à un mur ou un partenaire, ballon derrière la tête.~Lance vers l'avant de toutes tes forces.~Rattrape le rebond et enchaîne.
+Chain_Handle_Extension|TR|Extension triceps avec chaînes|Allongé, chaînes accrochées aux poignées, coudes vers le plafond.~Tends les bras sans bouger les coudes.~Marque un arrêt puis reviens.
+Chain_Press|HP|Développé avec chaînes|Allongé, chaînes accrochées aux poignées, bras verticaux.~Descends jusqu'à 90° aux coudes.~Pousse jusqu'aux bras tendus.
+Chair_Squat|SQ|Squat chaise à la Smith machine|Barre guidée sur le haut du dos, pieds avancés d'environ 45 cm.~Descends comme pour t'asseoir, dos droit.~Remonte en poussant dans les talons.
+Chest_Push_from_3_point_stance|TH|Lancer poitrine départ trois appuis|Position de départ, une main au sol, ballon devant toi.~Fais un pas en amenant le ballon à la poitrine.~Au deuxième pas, lance-le fort vers l'avant.
+Chest_Push_multiple_response|TH|Lancers poitrine à genoux enchaînés|À genoux face à un mur, ballon contre la poitrine.~Avance les hanches et pousse le ballon le plus fort possible.~Rattrape-toi sur les mains, redresse-toi et enchaîne.
+Chest_Push_single_response|TH|Lancer poitrine à genoux|À genoux, ballon contre la poitrine.~Avance les hanches et pousse le ballon le plus loin possible.~Rattrape-toi sur les mains.
+Chest_Push_with_Run_Release|TH|Lancer poitrine suivi d'un sprint|En position athlétique, ballon près des jambes.~Premier pas : ballon à la poitrine ; deuxième pas : lance.~Enchaîne aussitôt par un sprint d'une dizaine de mètres.
+Chin-Up|PU|Tractions supination|Suspendu, paumes vers toi, prise un peu plus étroite que les épaules.~Tire jusqu'à passer le menton au-dessus de la barre.~Redescends lentement, bras tendus.
+Circus_Bell|CY|Haltère de cirque|Haltère géant entre les pieds, poignée à deux mains.~Amène-le à l'épaule en poussant les hanches.~Fléchis puis pousse-le au-dessus de la tête d'un bras.
+Clean|OL|Épaulé|Barre près des tibias, dos plat, poitrine haute.~Pousse dans les jambes puis accélère la barre en tendant les hanches.~Passe dessous, réceptionne-la aux épaules et redresse-toi.
+Clean_Deadlift|HI|Soulevé de terre prise d'épaulé|Barre près des tibias, épaules devant la barre, dos vertical.~Pousse le sol en gardant l'angle du dos.~Redresse-toi complètement puis repose.
+Clean_Pull|OL|Tirage d'épaulé|Barre près des tibias, dos plat, bras tendus.~Monte sous contrôle jusqu'aux genoux puis accélère.~Finis sur la pointe des pieds en haussant les épaules.
+Clean_Shrug|SH|Shrugs prise d'épaulé|Barre à mi-cuisse, dos droit légèrement incliné.~Hausse les épaules rapidement vers les oreilles.~Évite une charge qui ralentit le geste.
+Clean_and_Jerk|OL|Épaulé-jeté|Monte la barre du sol aux épaules par un épaulé complet.~Fléchis brièvement puis pousse avec les jambes.~Passe sous la barre, bras tendus, et stabilise.
+Clean_and_Press|OL|Épaulé-développé|Barre près des tibias, dos plat, prise un peu plus large que les épaules.~Tire et réceptionne la barre aux épaules.~Pousse-la au-dessus de la tête puis redescends.
+Clean_from_Blocks|OL|Épaulé depuis des blocs|Barre posée sur des blocs, dos plat, bras tendus.~Pousse dans les jambes et accélère en tendant les hanches.~Réceptionne aux épaules et redresse-toi.
+Clock_Push-Up|PS|Pompes horloge|En position de pompe, corps droit.~Descends puis pousse assez fort pour décoller du sol.~Déplace-toi de côté en l'air et continue en cercle.
+Close-Grip_Barbell_Bench_Press|HP|Développé couché prise serrée|Allongé, prise à largeur d'épaules, bras tendus.~Descends la barre au milieu de la poitrine, coudes rentrés.~Pousse avec les triceps.
+Close-Grip_Dumbbell_Press|HP|Développé serré à un haltère|Haut du dos en travers d'un banc, haltère tenu à deux mains au-dessus de la poitrine.~Descends-le vers la poitrine en contrôlant.~Pousse jusqu'aux bras tendus.
+Close-Grip_EZ-Bar_Curl_with_Band|BI|Curl barre EZ prise serrée avec élastique|Élastique fixé à la barre et tenu sous le pied, prise serrée.~Monte la barre aux épaules, coudes fixes.~Redescends lentement.
+Close-Grip_EZ-Bar_Press|HP|Développé couché serré à la barre EZ|Allongé, barre EZ en prise serrée, coudes rentrés.~Descends vers le bas de la poitrine.~Pousse avec les triceps.
+Close-Grip_EZ_Bar_Curl|BI|Curl barre EZ prise serrée|Debout, prise intérieure, coudes au corps.~Monte la barre jusqu'aux épaules.~Redescends lentement.
+Close-Grip_Front_Lat_Pulldown|PU|Tirage vertical prise serrée|Assis, genoux calés, prise serrée paumes vers l'avant.~Tire la barre vers le haut de la poitrine, coudes vers le bas.~Remonte lentement jusqu'aux bras tendus.
+Close-Grip_Push-Up_off_of_a_Dumbbell|PS|Pompes serrées sur haltère|Mains sur un haltère posé debout et stable, corps gainé.~Descends, coudes serrés, sans bouger les hanches.~Pousse avec les triceps.
+Close-Grip_Standing_Barbell_Curl|BI|Curl barre prise serrée|Debout, mains à quelques centimètres l'une de l'autre, paumes vers le haut.~Monte la barre sans bouger les coudes.~Redescends lentement.
+Cocoons|CR|Cocons|Allongé, jambes tendues, bras derrière la tête.~Ramène les genoux à la poitrine et enroule le buste en même temps.~Reviens allongé lentement.
+Conans_Wheel|CY|Roue de Conan|Bras de levier dans le creux des coudes, mains jointes.~Soulève la charge, buste droit.~Marche en cercle à petits pas rapides, en respirant.
+Concentration_Curls|BI|Curl concentré|Assis, arrière du bras contre l'intérieur de la cuisse.~Monte l'haltère en serrant le biceps, bras immobile.~Redescends lentement puis change de bras.
+Cross-Body_Crunch|TW|Crunch croisé|Allongé, genoux pliés, mains derrière la tête.~Amène le coude droit vers le genou gauche.~Reviens puis change de côté, sans tirer sur la nuque.
+Cross_Body_Hammer_Curl|BI|Curl marteau croisé|Debout, haltères en prise neutre.~Monte un haltère vers l'épaule opposée sans tourner la main.~Redescends lentement puis change de bras.
+Cross_Over_-_With_Bands|FL|Écarté debout à l'élastique|Dos au poteau, une poignée dans chaque main, bras en T.~Rapproche les mains devant toi, coudes souples.~Reviens lentement.
+Crucifix|LR|Crucifix (tenue bras écartés)|Debout, une charge dans chaque main.~Lève les bras sur les côtés à l'horizontale.~Tiens la position le plus longtemps possible sans baisser.
+Crunch_-_Hands_Overhead|CR|Crunch bras tendus derrière la tête|Allongé, genoux pliés, bras allongés derrière la tête.~Décolle les omoplates, bras alignés avec la tête.~Redescends lentement.
+Crunch_-_Legs_On_Exercise_Ball|CR|Crunch pieds sur ballon|Allongé, mollets sur un ballon, genoux à 90°.~Enroule le buste en plaquant le bas du dos.~Redescends lentement sans relâcher.
+Crunches|CR|Crunch|Allongé, genoux pliés, mains près de la tête.~Décolle les épaules en plaquant le bas du dos au sol.~Marque un arrêt puis redescends lentement.
+Cuban_Press|RO|Développé cubain|Debout, haltères légers, bras à l'horizontale, avant-bras pendants.~Tourne les avant-bras vers le haut.~Pousse au-dessus de la tête puis reviens en sens inverse.
+Dead_Bug|PL|Dead bug|Allongé, bras vers le plafond, hanches et genoux à 90°, dos plaqué au sol.~Tends une jambe près du sol en gardant le dos plaqué.~Reviens puis change de côté.
+Deadlift_with_Bands|HI|Soulevé de terre avec élastiques|Élastiques solidement fixés à la barre et au sol.~Dos plat, poitrine haute, tibias contre la barre.~Pousse le sol et finis en tendant les hanches contre la tension.
+Deadlift_with_Chains|HI|Soulevé de terre avec chaînes|Chaînes posées sur la barre, pieds à largeur de hanches.~Baisse les hanches, dos plat.~Redresse-toi en accélérant vers le haut.
+Decline_Barbell_Bench_Press|HP|Développé décliné barre|Jambes calées sur un banc décliné, prise moyenne, bras tendus.~Descends la barre au bas de la poitrine.~Pousse en soufflant.
+Decline_Close-Grip_Bench_To_Skull_Crusher|TR|Développé serré décliné et barre au front|Jambes calées, prise serrée, bras tendus.~Descends au bas de la poitrine et pousse.~Enchaîne en descendant vers le front, coudes fixes, puis tends les bras.
+Decline_Crunch|CR|Crunch décliné|Jambes calées sur un banc décliné, mains près de la tête.~Enroule les épaules en gardant le bas du dos plaqué.~Redescends lentement.
+Decline_Dumbbell_Bench_Press|HP|Développé décliné haltères|Jambes calées, haltères au-dessus de la poitrine, paumes vers l'avant.~Descends sur les côtés en contrôlant.~Pousse avec les pectoraux.
+Decline_Dumbbell_Flyes|FL|Écarté décliné haltères|Jambes calées, haltères au-dessus de toi, paumes face à face.~Ouvre les bras en arc, coudes souples.~Referme en serrant les pectoraux.
+Decline_Dumbbell_Triceps_Extension|TR|Extension triceps haltères sur banc décliné|Jambes calées, haltères bras tendus, paumes face à face.~Descends-les de chaque côté de la tête, coudes fixes.~Tends les bras.
+Decline_EZ_Bar_Triceps_Extension|TR|Barre au front sur banc décliné|Jambes calées, barre EZ en prise serrée, bras tendus.~Descends la barre vers le front, coudes fixes.~Tends les bras avec les triceps.
+Decline_Oblique_Crunch|TW|Crunch oblique décliné|Jambes calées, buste relevé, une main près de la tête.~Monte en tournant pour amener le coude vers le genou opposé.~Redescends lentement ; change de côté après la série.
+Decline_Push-Up|PS|Pompes pieds surélevés|Mains au sol, pieds sur un banc, corps droit.~Descends la poitrine près du sol.~Pousse sans laisser tomber les hanches.
+Decline_Reverse_Crunch|LG|Crunch inversé sur banc décliné|Allongé tête en haut, mains tenant le banc, jambes à l'horizontale.~Ramène les genoux et décolle le bassin.~Redescends lentement.
+Decline_Smith_Press|HP|Développé décliné prise large à la Smith machine|Banc décliné sous la barre guidée, prise large.~Descends jusqu'à effleurer le torse.~Pousse jusqu'aux bras tendus.
+Deficit_Deadlift|HI|Soulevé de terre en déficit|Debout sur une plateforme de 3 à 8 cm, barre au-dessus des pieds.~Baisse les hanches davantage, dos plat.~Pousse le sol et redresse-toi complètement.
+Depth_Jump_Leap|JU|Saut en contrebas vers caisse haute|Debout au bord d'une caisse basse, une plus haute devant toi.~Laisse-toi tomber et rebondis immédiatement à pieds joints.~Atterris sur la deuxième caisse, genoux souples.
+Dip_Machine|DI|Dips à la machine|Assis, poignées en main, coudes au corps à 90°.~Pousse vers le bas jusqu'à tendre les bras.~Remonte lentement.
+Dips_-_Chest_Version|DI|Dips pectoraux|En appui sur les barres, bras tendus.~Descends buste penché, coudes un peu écartés, jusqu'à un léger étirement.~Remonte en poussant avec les pectoraux.
+Dips_-_Triceps_Version|DI|Dips triceps|En appui sur les barres, buste droit, coudes serrés.~Descends jusqu'à 90° aux coudes.~Remonte avec les triceps.
+Donkey_Calf_Raises|CA|Mollets penché (donkey)|Penché, hanches sous le coussin, avant-pieds sur la cale.~Monte sur la pointe des pieds.~Redescends les talons jusqu'à l'étirement.
+Double_Kettlebell_Alternating_Hang_Clean|OL|Épaulé alterné à deux kettlebells|Une kettlebell à l'épaule, l'autre suspendue.~Descends l'une pendant que l'autre monte, en un mouvement fluide.~Aide-toi des hanches, dos plat.
+Double_Kettlebell_Jerk|OL|Jeté double kettlebell avec stabilisation|Deux kettlebells aux épaules.~Fléchis brièvement les genoux puis pousse fort dans les jambes.~Passe dessous, bras tendus, et stabilise.
+Double_Kettlebell_Push_Press|VP|Push press à deux kettlebells|Deux kettlebells aux épaules.~Fléchis légèrement puis utilise l'élan des jambes pour pousser.~Verrouille en haut et redescends aux épaules.
+Double_Kettlebell_Snatch|OL|Arraché à deux kettlebells|Deux kettlebells derrière les pieds, genoux fléchis.~Balance-les entre les jambes puis pousse les hanches.~Verrouille-les au-dessus de la tête d'un seul geste.
+Double_Kettlebell_Windmill|TW|Moulin à deux kettlebells|Une kettlebell au-dessus de la tête, l'autre au sol devant le pied.~Pousse la hanche du côté du bras tendu et descends saisir l'autre.~Remonte en gardant le bras verrouillé.
+Double_Leg_Butt_Kick|JU|Saut talons-fesses à deux jambes|Debout, genoux légèrement fléchis.~Saute le plus haut possible en ramenant les talons aux fessiers.~Atterris en souplesse et enchaîne.
+Downward_Facing_Balance|BE|Équilibre ventral sur ballon|À plat ventre sur un ballon, mains au sol.~Avance les mains et lève les jambes tendues.~Tiens la position en gardant le corps aligné.
+Drag_Curl|BI|Drag curl à la barre|Debout, barre contre les cuisses, paumes vers l'avant.~Monte la barre en la faisant glisser contre le corps, coudes vers l'arrière.~Redescends lentement.
+Drop_Push|PS|Pompes avec chute depuis des plateformes|En pompe, mains sur deux caisses basses.~Laisse-toi tomber mains au sol à largeur d'épaules.~Amortis avec les bras puis repousse-toi.
+Dumbbell_Alternate_Bicep_Curl|BI|Curl haltères alterné|Debout, haltères le long du corps, coudes serrés.~Monte un haltère en tournant la paume vers le haut.~Redescends lentement puis change de bras.
+Dumbbell_Bench_Press|HP|Développé couché haltères|Allongé, haltères au-dessus de la poitrine, paumes vers l'avant.~Descends sur les côtés jusqu'à 90° aux coudes.~Pousse en rapprochant légèrement les haltères.
+Dumbbell_Bench_Press_with_Neutral_Grip|HP|Développé couché haltères prise neutre|Allongé, omoplates serrées, paumes face à face.~Descends les haltères le long du torse.~Marque un arrêt puis pousse.
+Dumbbell_Bicep_Curl|BI|Curl haltères|Debout, haltères en main, paumes vers l'avant, coudes serrés.~Monte les deux haltères jusqu'aux épaules.~Redescends lentement.
+Dumbbell_Clean|OL|Épaulé aux haltères|Debout, haltères en main ; descends-les au sol, hanches en arrière.~Détends jambes et hanches de façon explosive, bras tendus.~Réceptionne aux épaules, genoux fléchis, puis redresse-toi.
+Dumbbell_Floor_Press|HP|Développé au sol haltères|Allongé au sol, haltères bras tendus.~Descends jusqu'à poser l'arrière des bras au sol.~Marque un arrêt puis pousse.
+Dumbbell_Flyes|FL|Écarté couché haltères|Allongé, haltères au-dessus de la poitrine, paumes face à face.~Ouvre les bras en arc, coudes souples, jusqu'à l'étirement.~Referme en serrant les pectoraux.
+Dumbbell_Incline_Row|RW|Rowing haltères sur banc incliné|Poitrine contre un banc incliné, haltères en prise neutre.~Serre les omoplates et tire les coudes vers l'arrière.~Marque un arrêt puis redescends.
+Dumbbell_Incline_Shoulder_Raise|HP|Élévation d'épaules aux haltères sur banc incliné|Sur un banc incliné, haltères bras tendus au-dessus des épaules.~Pousse les épaules vers le haut, coudes verrouillés.~Reviens lentement.
+Dumbbell_Lunges|LU|Fentes avant aux haltères|Debout, un haltère dans chaque main.~Fais un grand pas en avant et descends, buste droit.~Pousse sur le talon avant pour revenir.
+Dumbbell_Lying_One-Arm_Rear_Lateral_Raise|RD|Oiseau allongé à un bras|À plat ventre sur un banc à peine incliné, un haltère en main.~Lève le bras sur le côté jusqu'à l'horizontale.~Redescends lentement puis change de bras.
+Dumbbell_Lying_Pronation|WR|Pronation de l'avant-bras allongé|À plat ventre sur un banc, coude à 90°, haltère léger en main.~Tourne l'avant-bras vers l'intérieur.~Reviens lentement, bras immobile.
+Dumbbell_Lying_Rear_Lateral_Raise|RD|Oiseau allongé aux haltères|À plat ventre sur un banc à peine incliné, haltères paumes face à face.~Ouvre les bras jusqu'à hauteur d'épaules.~Redescends lentement.
+Dumbbell_Lying_Supination|WR|Supination de l'avant-bras allongé|Allongé sur le côté, coude à 90°, haltère léger en main.~Tourne l'avant-bras vers l'extérieur.~Reviens lentement, bras immobile.
+Dumbbell_One-Arm_Shoulder_Press|VP|Développé épaules à un haltère|Assis ou debout, haltère à l'épaule, paume vers l'avant.~Pousse au-dessus de la tête sans incliner le buste.~Redescends puis change de bras.
+Dumbbell_One-Arm_Triceps_Extension|TR|Extension triceps nuque à un bras|Assis ou debout, haltère bras tendu au-dessus de la tête.~Descends-le derrière la tête, coude fixe.~Tends le bras puis change de côté.
+Dumbbell_One-Arm_Upright_Row|LR|Tirage menton à un haltère|Debout, haltère devant la cuisse.~Tire-le vers le haut, coude guidant le mouvement, sans dépasser l'épaule.~Redescends lentement.
+Dumbbell_Prone_Incline_Curl|BI|Curl haltères à plat ventre sur banc incliné|À plat ventre sur un banc incliné, bras pendants, paumes vers l'avant.~Monte les haltères sans bouger les bras.~Redescends lentement.
+Dumbbell_Raise|LR|Tirage menton aux haltères|Debout, haltères le long du corps, coudes souples.~Monte-les le long du corps en levant les coudes.~Redescends lentement, sans élan.
+Dumbbell_Rear_Lunge|LU|Fentes arrière aux haltères|Debout, un haltère dans chaque main.~Recule d'un grand pas et descends, buste droit.~Pousse sur le talon avant pour revenir.
+Dumbbell_Scaption|LR|Élévations en V aux haltères|Haltères légers, pouces vers le haut.~Lève les bras tendus à environ 30° vers l'avant.~Arrête-toi à l'horizontale puis redescends.
+Dumbbell_Seated_Box_Jump|JU|Saut sur caisse départ assis avec haltère|Assis sur un banc face à une caisse, haltère contre la poitrine.~Penche-toi et saute en tendant hanches et genoux.~Atterris sur la caisse en souplesse puis redescends en marchant.
+Dumbbell_Seated_One-Leg_Calf_Raise|CA|Mollet assis à une jambe avec haltère|Assis, avant-pied sur une cale, haltère sur la cuisse.~Monte la pointe du pied au maximum.~Marque un arrêt puis descends jusqu'à l'étirement.
+Dumbbell_Shoulder_Press|VP|Développé épaules haltères assis|Assis dos calé, haltères aux épaules, paumes vers l'avant.~Pousse au-dessus de la tête.~Redescends lentement aux épaules.
+Dumbbell_Shrug|SH|Shrugs aux haltères|Debout, haltères le long du corps, bras tendus.~Monte les épaules vers les oreilles.~Marque un arrêt puis redescends.
+Dumbbell_Side_Bend|TW|Flexion latérale à l'haltère|Debout, un haltère dans une main, l'autre sur la hanche.~Incline-toi sur le côté sans te pencher en avant.~Remonte avec les obliques puis change de côté.
+Dumbbell_Squat|SQ|Squat aux haltères|Debout, haltères le long du corps, pieds à largeur d'épaules.~Descends jusqu'aux cuisses parallèles au sol, dos droit.~Remonte en poussant dans les talons.
+Dumbbell_Squat_To_A_Bench|SQ|Squat haltères sur banc|Banc derrière toi, haltères le long du corps.~Descends jusqu'à effleurer le banc.~Remonte sans t'asseoir.
+Dumbbell_Step_Ups|LU|Montées sur banc aux haltères|Debout face à une plateforme stable, haltères en main.~Pose un pied entier et monte en poussant dans le talon.~Redescends en contrôlant puis change de jambe.
+Dumbbell_Tricep_Extension_-Pronated_Grip|TR|Extension triceps allongé haltères en pronation|Allongé, haltères bras tendus, paumes vers l'avant, coudes rentrés.~Descends-les près des oreilles.~Tends les bras sans bouger les coudes.
+EZ-Bar_Curl|BI|Curl barre EZ|Debout, prise extérieure sur la barre EZ, coudes au corps.~Monte la barre jusqu'aux épaules.~Redescends lentement.
+EZ-Bar_Skullcrusher|TR|Barre au front à la barre EZ|Allongé, barre EZ en prise serrée, bras tendus.~Descends la barre au-dessus du front, coudes fixes.~Tends les bras.
+Elbow_to_Knee|TW|Coude vers genou opposé|Allongé, une cheville posée sur le genou opposé, mains derrière la tête.~Enroule et tourne le buste vers le genou croisé.~Redescends ; change de côté après la série.
+Elevated_Back_Lunge|LU|Fentes arrière surélevées à la barre|Debout sur une petite plateforme, barre sur le haut du dos.~Recule une jambe et descends jusqu'à toucher le sol du genou.~Remonte sur la plateforme, buste droit.
+Elevated_Cable_Rows|RW|Tirage horizontal assis surélevé|Assis sur une petite plateforme posée sur la machine, poignée en V.~Tire vers le ventre, dos droit, omoplates serrées.~Reviens lentement jusqu'à l'étirement.
+Elliptical_Trainer|CO|Vélo elliptique|Monte sur l'appareil et choisis un programme.~Pousse et tire avec régularité, buste droit.~Ajuste résistance et inclinaison à l'effort voulu.
+Exercise_Ball_Crunch|CR|Crunch sur ballon|Bas du dos sur le ballon, pieds bien à plat, bras croisés.~Enroule le buste en serrant les abdos.~Redescends jusqu'à un léger étirement.
+Exercise_Ball_Pull-In|LG|Rentrée de genoux sur ballon|En position de pompe, tibias sur un ballon.~Ramène les genoux vers la poitrine en faisant rouler le ballon.~Retends les jambes, corps gainé.
+Extended_Range_One-Arm_Kettlebell_Floor_Press|HP|Développé au sol à une kettlebell, amplitude étendue|Allongé au sol, kettlebell en main, genou du même côté croisé par-dessus.~Pousse la kettlebell vers le haut en accompagnant de l'épaule.~Redescends en contrôlant puis change de côté.
+External_Rotation|RO|Rotation externe allongé à l'haltère|Allongé sur le côté, coude au corps à 90°, haltère léger.~Tourne l'avant-bras vers le haut, coude fixe.~Redescends lentement.
+External_Rotation_with_Band|RO|Rotation externe à l'élastique|Élastique à hauteur du coude, coude au corps à 90°.~Tourne l'avant-bras vers l'extérieur.~Reviens lentement sans décoller le coude.
+External_Rotation_with_Cable|RO|Rotation externe à la poulie|Poulie à hauteur du coude, coude au corps à 90°.~Tourne l'avant-bras vers l'extérieur.~Reviens lentement sans décoller le coude.
+Face_Pull|RD|Face pull|Face à une poulie haute, corde en main.~Tire vers le visage en écartant les mains, bras parallèles au sol.~Reviens lentement.
+Fan_Bike|CO|Vélo à air|Règle la selle pour garder un léger pli du genou.~Pédale en poussant et tirant les poignées.~Accélère pour augmenter la résistance.
+Farmers_Walk|CY|Marche du fermier|Debout entre deux charges, saisis-les dos plat.~Redresse-toi en poussant dans les talons.~Marche à petits pas rapides, buste droit.
+Fast_Skipping|JU|Pas chassés sautillés rapides|Debout, une jambe légèrement devant.~Sautille en alternant deux appuis par jambe.~Reste près du sol et va le plus vite possible.
+Finger_Curls|WR|Flexion des doigts à la barre|Debout, barre en main, paumes vers le haut.~Laisse-la rouler jusqu'au bout des doigts.~Referme les mains pour la remonter.
+Flat_Bench_Cable_Flyes|FL|Écarté couché à la poulie|Banc entre deux poulies basses, une poignée dans chaque main, paumes vers le haut.~Rapproche les mains au-dessus de la poitrine en arc.~Reviens lentement, coudes souples.
+Flat_Bench_Leg_Pull-In|LG|Rentrée de genoux sur banc|Allongé sur un banc, jambes tendues dans le vide.~Plie les genoux vers la poitrine.~Retends les jambes sans creuser le dos.
+Flat_Bench_Lying_Leg_Raise|LG|Relevé de jambes sur banc|Allongé sur un banc, jambes tendues dans le vide, mains au banc.~Lève les jambes jusqu'à la verticale.~Redescends lentement sans creuser le dos.
+Flexor_Incline_Dumbbell_Curls|BI|Curl incliné haltères, poignets en arrière|Assis sur un banc à 45°, haltères tenus décalés vers l'extérieur.~Monte en gardant les poignets en arrière.~Redescends lentement.
+Floor_Glute-Ham_Raise|LC|Nordic curl au sol|À genoux, pieds bloqués, buste droit.~Descends vers l'avant sans plier les hanches, en freinant.~Aide-toi des mains au sol pour remonter.
+Floor_Press|HP|Développé au sol à la barre|Allongé au sol sous la barre, omoplates serrées.~Descends, coudes rentrés, jusqu'à toucher le sol des bras.~Marque un arrêt puis pousse.
+Floor_Press_with_Chains|HP|Développé au sol avec chaînes|Chaînes sur la barre, allongé au sol, omoplates serrées.~Descends jusqu'à toucher le sol des bras.~Pousse en accélérant.
+Flutter_Kicks|BE|Battements de jambes à plat ventre|À plat ventre sur un banc, hanches au bord, jambes tendues.~Serre les fessiers et monte une jambe pendant que l'autre descend.~Alterne comme en nageant.
+Forward_Drag_with_Press|CY|Tirage de traîneau avec développé|Dos au traîneau, une poignée dans chaque main.~Fais un pas en avant en poussant dans les jambes.~Pousse les mains devant toi à chaque pas.
+Frankenstein_Squat|SQ|Squat avant bras tendus|Barre posée sur l'avant des épaules, bras tendus devant toi.~Descends sans arrondir le haut du dos.~Remonte en gardant la barre en place.
+Freehand_Jump_Squat|JU|Squat sauté|Debout, bras croisés, pieds à largeur d'épaules.~Descends jusqu'aux cuisses parallèles au sol.~Saute le plus haut possible et atterris en souplesse.
+Frog_Hops|JU|Sauts de grenouille|Accroupi, mains derrière la tête, buste droit.~Saute vers l'avant sans chercher la hauteur.~Amortis et enchaîne 5 à 10 sauts.
+Frog_Sit-Ups|CR|Crunch grenouille|Allongé, plantes de pieds jointes, genoux ouverts.~Enroule le buste en décollant les épaules.~Redescends lentement.
+Front_Barbell_Squat|SQ|Squat avant à la barre|Barre sur l'avant des épaules, coudes hauts, bras croisés.~Descends, buste droit, jusqu'aux cuisses parallèles au sol.~Remonte en poussant dans tout le pied.
+Front_Barbell_Squat_To_A_Bench|SQ|Squat avant sur banc|Banc derrière toi, barre sur l'avant des épaules.~Descends jusqu'à effleurer le banc, buste droit.~Remonte sans t'asseoir.
+Front_Box_Jump|JU|Saut sur caisse|Face à une caisse stable, pieds à largeur d'épaules.~Fléchis puis saute en balançant les bras.~Atterris genoux fléchis et redescends en marchant.
+Front_Cable_Raise|LR|Élévation frontale à la poulie|Dos à la poulie basse, une poignée en main.~Lève le bras devant toi un peu au-dessus de l'horizontale.~Redescends lentement, buste immobile.
+Front_Cone_Hops_or_hurdle_hops|JU|Sauts de cônes vers l'avant|Aligne des cônes espacés d'environ un mètre.~Saute à pieds joints par-dessus chacun.~Rebondis aussitôt, genoux souples.
+Front_Dumbbell_Raise|LR|Élévations frontales alternées haltères|Debout, haltères devant les cuisses, paumes vers toi.~Monte un bras un peu au-dessus de l'horizontale.~Redescends lentement puis alterne.
+Front_Incline_Dumbbell_Raise|LR|Élévations frontales sur banc incliné|Assis sur un banc incliné, haltères le long du corps.~Lève les bras devant toi jusqu'à hauteur d'épaules.~Redescends lentement.
+Front_Plate_Raise|LR|Élévation frontale au disque|Debout, disque tenu à deux mains devant les cuisses.~Lève-le jusqu'à hauteur d'épaules, coudes souples.~Redescends lentement.
+Front_Raise_And_Pullover|PO|Élévation frontale et pull-over à la barre|Allongé, barre sur les cuisses, bras presque tendus.~Amène la barre en arc jusque derrière la tête.~Reviens par le même chemin.
+Front_Squat_Clean_Grip|SQ|Squat avant prise d'épaulé|Barre sur l'avant des épaules, doigts sous la barre, coudes hauts.~Descends bas, buste droit.~Remonte en gardant les coudes hauts.
+Front_Squats_With_Two_Kettlebells|SQ|Squat avant à deux kettlebells|Deux kettlebells aux épaules.~Descends entre les jambes, genoux vers l'extérieur.~Marque un arrêt puis remonte, poitrine haute.
+Front_Two-Dumbbell_Raise|LR|Élévations frontales haltères|Debout, haltères devant les cuisses.~Lève les deux bras un peu au-dessus de l'horizontale.~Redescends lentement, sans élan.
+Full_Range-Of-Motion_Lat_Pulldown|PU|Tirage vertical bras croisés, amplitude complète|Poignées des poulies hautes prises bras croisés, paumes vers l'avant.~Tire vers le bas en tournant les mains, poitrine haute.~Remonte lentement.
+Gironda_Sternum_Chins|PU|Tractions sternum de Gironda|Suspendu, paumes vers toi, poitrine sortie, buste incliné en arrière.~Tire jusqu'à toucher la barre du bas de la poitrine.~Redescends lentement.
+Glute_Ham_Raise|LC|Glute-ham raise|Pieds calés, genoux juste derrière le coussin, corps droit.~Remonte le buste en pliant les genoux.~Redescends lentement en gardant le dos droit.
+Glute_Kickback|HT|Kickback fessier au sol|À quatre pattes, genoux à 90°.~Lève une jambe pliée jusqu'à aligner la cuisse avec le dos.~Serre le fessier puis redescends.
+Goblet_Squat|SQ|Goblet squat|Kettlebell contre la poitrine, tenue par les côtés.~Descends entre les jambes, dos droit.~Écarte les genoux avec les coudes puis remonte.
+Good_Morning|HI|Good morning à la barre|Barre sur le haut du dos, genoux souples.~Recule les hanches et penche-toi, dos plat.~Redresse-toi en poussant les hanches vers l'avant.
+Good_Morning_off_Pins|HI|Good morning depuis les supports|Barre posée sur des supports à hauteur du ventre, buste penché dessous.~Serre le dos et redresse-toi en poussant les hanches.~Repose la barre sur les supports.
+Gorilla_Chin_Crunch|PU|Traction supination avec crunch|Suspendu, paumes vers toi, genoux à 90°.~Tire-toi en montant les genoux vers la poitrine.~Redescends lentement.
+Hack_Squat|SQ|Hack squat à la machine|Dos contre le dossier, épaules sous les coussins, pieds à largeur d'épaules.~Descends jusqu'aux cuisses parallèles au plateau.~Remonte sans verrouiller brusquement les genoux.
+Hammer_Curls|BI|Curl marteau|Debout, haltères en prise neutre, coudes au corps.~Monte les haltères sans tourner les mains.~Redescends lentement.
+Hammer_Grip_Incline_DB_Bench_Press|HP|Développé incliné haltères prise neutre|Sur un banc incliné, haltères paumes face à face.~Descends en contrôlant.~Pousse avec le haut des pectoraux.
+Handstand_Push-Ups|VP|Pompes en équilibre contre un mur|En équilibre sur les mains contre un mur, corps droit.~Descends la tête près du sol en contrôlant.~Pousse jusqu'aux bras tendus.
+Hang_Clean|OL|Épaulé suspendu|Barre à mi-cuisse, dos droit légèrement incliné.~Détends hanches, genoux et chevilles puis hausse les épaules.~Passe sous la barre, coudes hauts, et redresse-toi.
+Hang_Clean_-_Below_the_Knees|OL|Épaulé suspendu sous les genoux|Barre juste sous les genoux, dos droit.~Accélère la barre en tendant hanches et jambes.~Réceptionne aux épaules et redresse-toi.
+Hang_Snatch|OL|Arraché suspendu|Prise large, barre aux hanches, dos droit.~Détends jambes et hanches de façon explosive.~Passe sous la barre, bras tendus au-dessus de la tête.
+Hang_Snatch_-_Below_Knees|OL|Arraché suspendu sous les genoux|Prise large, barre juste sous les genoux, dos droit.~Accélère en tendant jambes et hanches.~Réceptionne bras tendus et redresse-toi.
+Hanging_Bar_Good_Morning|HI|Good morning barre suspendue|Barre suspendue à des chaînes à hauteur du ventre, buste penché dessous.~Dos serré, redresse-toi en poussant les hanches.~Redescends en contrôlant.
+Hanging_Leg_Raise|LG|Relevé de jambes suspendu|Suspendu à une barre, jambes tendues.~Lève les jambes jusqu'à l'horizontale en enroulant le bassin.~Redescends lentement, sans balancer.
+Hanging_Pike|LG|Pieds à la barre|Suspendu, jambes serrées et tendues.~Monte les pieds vers la barre en enroulant le bassin.~Redescends lentement, sans élan.
+Heaving_Snatch_Balance|OL|Passage d'arraché avec impulsion|Barre légère sur le haut du dos, prise large.~Donne une petite impulsion des jambes.~Passe sous la barre en squat complet, bras tendus.
+Heavy_Bag_Thrust|TH|Poussée de sac lourd|Debout près du sac, pieds décalés, une main à hauteur de poitrine.~Tourne le buste et pousse le sac le plus fort possible.~Réceptionne-le en contrôlant et recommence.
+High_Cable_Curls|BI|Curl à la poulie haute|Entre deux poulies hautes, bras à l'horizontale, paumes vers toi.~Ramène les poignées vers les oreilles.~Reviens lentement, bras immobiles.
+High_Knees|CO|Montées de genoux|Debout, pieds à largeur de hanches.~Cours sur place en montant les genoux vers la poitrine.~Atterris sur l'avant du pied, buste droit.
+Hiking|CO|Randonnée|Porte des chaussures adaptées, avec des bâtons si besoin.~Raccourcis tes pas en montée et en descente.~Fléchis les genoux pour amortir et gère ton allure.
+Hill_Sprints|CO|Sprints en côte|Choisis une côte modérée de 50 à 100 m.~Sprinte vers le haut, genoux hauts, buste légèrement penché.~Redescends en marchant pour récupérer.
+Hip_Extension_with_Bands|HT|Extension de hanche à l'élastique|Élastique fixé en bas et à la cheville, face au point d'attache.~Recule la jambe tendue sans cambrer.~Reviens lentement puis change de jambe.
+Hip_Flexion_with_Band|LG|Flexion de hanche à l'élastique|Élastique fixé en bas et à la cheville, dos au point d'attache.~Monte le genou à 90° et marque un arrêt.~Redescends lentement puis change de jambe.
+Hip_Lift_with_Band|HT|Pont fessier à l'élastique|Allongé, élastique ancré des deux côtés et tendu sur les hanches.~Pousse dans les talons pour monter le bassin.~Marque un arrêt puis redescends.
+Hurdle_Hops|JU|Sauts de haies|Aligne des haies basses espacées d'environ un mètre.~Saute à pieds joints par-dessus chacune.~Amortis et rebondis aussitôt.
+Hyperextensions_Back_Extensions|BE|Extension lombaire au banc|Chevilles calées, cuisses sur le coussin, bras croisés.~Penche-toi lentement, dos plat.~Remonte jusqu'à l'alignement, sans cambrer.

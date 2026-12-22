@@ -53,6 +53,18 @@ npm run ios        # Compiler et lancer sur un simulateur iOS (macOS requis)
 npm run web        # Démarrer la version web
 ```
 
+## Vérifications
+
+```bash
+npm run typecheck  # Types TypeScript
+npm run lint       # ESLint
+npm test           # Tests Jest
+```
+
+## Bibliothèque d'exercices
+
+Le catalogue (776 exercices) est généré par `scripts/catalog/build.mjs` à partir de free-exercise-db et des textes français de `scripts/catalog/fr/`. Les images ne sont pas dans le dépôt, car leurs droits ne sont pas établis : voir `CREDITS.md`. Pour changer de source de médias, voir `src/media/exerciseMedia.ts`.
+
 Pour vider le cache Metro en cas de problème de chargement:
 
 ```bash
