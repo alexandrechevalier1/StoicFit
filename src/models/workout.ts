@@ -16,6 +16,8 @@ export interface SetLog {
   programName: string;
   seanceName: string;
   exerciseName: string;
+  /** Exercice du catalogue ; absent pour un exercice personnalisé non rattaché. */
+  catalogId?: string;
   reps: number;
   weightKg: number;
   date: string; // ISO date string, date d'exécution de la série
@@ -38,6 +40,8 @@ export interface ExerciseDefinition {
 
 export interface Exercise extends ExerciseDefinition {
   id: string;
+  /** Exercice du catalogue ; absent pour un exercice personnalisé non rattaché. */
+  catalogId?: string;
 }
 
 export interface Seance {
@@ -94,9 +98,12 @@ export interface CompletedSeance {
   totalVolumeKg: number;
 }
 
-/** Format enregistré dans AsyncStorage (v2 : séries séparées des programmes). */
+/**
+ * Format enregistré dans AsyncStorage.
+ * v2 : séries séparées des programmes. v3 : lien `catalogId` vers le catalogue d'exercices.
+ */
 export interface WorkoutStorageSchema {
-  schemaVersion: 2;
+  schemaVersion: 3;
   programs: Program[];
   setLogs: SetLog[];
 }

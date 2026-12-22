@@ -9,6 +9,8 @@ import type {
   SetLogChanges,
   WorkoutStorageSchema,
 } from '../models';
+import { getCatalogExercise } from '../data/catalog';
+import { nameKey } from '../domain/exerciseMatching';
 import {
   CURRENT_SCHEMA_VERSION,
   NewerSchemaError,
@@ -41,6 +43,12 @@ const mapExercises = (
   mapSeances(programs, programId, (seances) =>
     seances.map((s) => (s.id === seanceId ? { ...s, exercises: update(s.exercises) } : s))
   );
+
+const mapAllExercises = (programs: Program[], update: (exercise: Exercise) => Exercise) =>
+  programs.map((p) => ({
+    ...p,
+    seances: p.seances.map((s) => ({ ...s, exercises: s.exercises.map(update) })),
+  }));
 
 /** Recopie un nouveau nom dans les séries déjà enregistrées. */
 const renameInLogs = (
@@ -80,6 +88,11 @@ export interface ProgramStore {
     exerciseId: string,
     changes: Partial<Exercise>
   ) => void;
+
+  /** Rattache un exercice et toutes ses séries au catalogue. */
+  linkExercise: (exerciseId: string, catalogId: string) => void;
+  /** Rattache tout ce qui porte ce nom et n'est pas encore rattaché (modèles et historique). */
+  linkExercisesByName: (name: string, catalogId: string) => void;
 
   // Séries effectuées
   addSet: (programId: string, seanceId: string, exerciseId: string, set: NewSetLog) => void;
@@ -286,6 +299,25 @@ export const useProgramStore = create<ProgramStore>((set, get) => {
         setLogs: renameInLogs(state.setLogs, (l) => l.exerciseId === exerciseId, 'exerciseName', changes.name),
       })),
 
+    linkExercise: (exerciseId, catalogId) =>
+      updateAndPersist((state) => ({
+        programs: mapAllExercises(state.programs, (e) => (e.id === exerciseId ? { ...e, catalogId } : e)),
+        setLogs: state.setLogs.map((log) => (log.exerciseId === exerciseId ? { ...log, catalogId } : log)),
+      })),
+
+    linkExercisesByName: (name, catalogId) =>
+      updateAndPersist((state) => {
+        const key = nameKey(name);
+        const isTarget = (itemName: string, currentId: string | undefined) =>
+          nameKey(itemName) === key && !getCatalogExercise(currentId);
+        return {
+          programs: mapAllExercises(state.programs, (e) => (isTarget(e.name, e.catalogId) ? { ...e, catalogId } : e)),
+          setLogs: state.setLogs.map((log) =>
+            isTarget(log.exerciseName, log.catalogId) ? { ...log, catalogId } : log
+          ),
+        };
+      }),
+
     // --- Séries effectuées ---
 
     addSet: (programId, seanceId, exerciseId, newSet) => {
@@ -304,6 +336,7 @@ export const useProgramStore = create<ProgramStore>((set, get) => {
         programName: program.name,
         seanceName: seance.name,
         exerciseName: exercise.name,
+        catalogId: exercise.catalogId,
       };
 
       updateAndPersist((state) => ({ setLogs: [...state.setLogs, log] }));

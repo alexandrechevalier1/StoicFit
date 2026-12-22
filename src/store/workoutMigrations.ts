@@ -1,6 +1,7 @@
-import type { Program, SetIntensity, SetLog, WorkoutStorageSchema } from '../models';
+import { matchCatalogId } from '../domain/exerciseMatching';
+import type { Exercise, Program, SetIntensity, SetLog, WorkoutStorageSchema } from '../models';
 
-export const CURRENT_SCHEMA_VERSION = 2;
+export const CURRENT_SCHEMA_VERSION = 3;
 
 export type WorkoutData = Pick<WorkoutStorageSchema, 'programs' | 'setLogs'>;
 
@@ -112,6 +113,37 @@ function migrateV1(parsed: Record<string, unknown>): WorkoutData {
   return { programs, setLogs };
 }
 
+// --- v2 → v3 : rattachement des exercices et des séries au catalogue ---
+
+/**
+ * Ajoute `catalogId` quand le nom correspond à un exercice du catalogue. Rien n'est renommé
+ * ni supprimé : un exercice non reconnu garde son nom et pourra être rattaché à la main.
+ */
+function migrateV2({ programs, setLogs }: WorkoutData): WorkoutData {
+  const catalogIdByExercise = new Map<string, string>();
+
+  const linkedPrograms = programs.map((program) => ({
+    ...program,
+    seances: (program.seances ?? []).map((seance) => ({
+      ...seance,
+      exercises: (seance.exercises ?? []).map((exercise): Exercise => {
+        const catalogId = matchCatalogId(asString(exercise.name));
+        if (!catalogId) return exercise;
+        catalogIdByExercise.set(exercise.id, catalogId);
+        return { ...exercise, catalogId };
+      }),
+    })),
+  }));
+
+  return {
+    programs: linkedPrograms,
+    setLogs: setLogs.map((log) => {
+      const catalogId = catalogIdByExercise.get(log.exerciseId) ?? matchCatalogId(asString(log.exerciseName));
+      return catalogId ? { ...log, catalogId } : log;
+    }),
+  };
+}
+
 /**
  * Lit le JSON stocké et le convertit au format courant.
  * Lève une erreur si le contenu est illisible, et `NewerSchemaError` s'il vient d'une version plus récente.
@@ -136,16 +168,17 @@ export function parseWorkoutPayload(raw: string): ParsedWorkoutPayload {
     if (parsed.history !== undefined && !Array.isArray(parsed.history)) {
       throw new Error('Persisted history is invalid');
     }
-    return { ...migrateV1(parsed), storedVersion };
+    return { ...migrateV2(migrateV1(parsed)), storedVersion };
   }
 
   if (!Array.isArray(parsed.setLogs)) {
     throw new Error('Persisted set logs are invalid');
   }
 
-  return {
+  const data: WorkoutData = {
     programs: parsed.programs as Program[],
     setLogs: parsed.setLogs as SetLog[],
-    storedVersion,
   };
+
+  return { ...(storedVersion < 3 ? migrateV2(data) : data), storedVersion };
 }
