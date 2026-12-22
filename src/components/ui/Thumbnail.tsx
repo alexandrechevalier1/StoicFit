@@ -1,4 +1,4 @@
-import { Image, Pressable, StyleSheet, View } from 'react-native';
+import { Image, Pressable, StyleSheet, View, type ImageSourcePropType } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useThemeColors } from '../../theme/useThemeColors';
 import { radius } from '../../theme/tokens';
@@ -6,6 +6,8 @@ import type { IconName } from './IconButton';
 
 type Props = {
   imageUri?: string;
+  /** Image embarquée affichée quand l'utilisateur n'a pas choisi de photo. */
+  fallbackImage?: ImageSourcePropType;
   /** Icône affichée quand il n'y a pas de photo. */
   fallbackIcon: IconName;
   size?: number;
@@ -14,8 +16,9 @@ type Props = {
   onPress?: () => void;
 };
 
-export default function Thumbnail({ imageUri, fallbackIcon, size = 48, editable, onPress }: Props) {
+export default function Thumbnail({ imageUri, fallbackImage, fallbackIcon, size = 48, editable, onPress }: Props) {
   const colors = useThemeColors();
+  const source = imageUri ? { uri: imageUri } : fallbackImage;
 
   return (
     <Pressable
@@ -28,8 +31,8 @@ export default function Thumbnail({ imageUri, fallbackIcon, size = 48, editable,
         { width: size, height: size, backgroundColor: colors.primarySoft },
       ]}
     >
-      {imageUri ? (
-        <Image source={{ uri: imageUri }} style={styles.image} />
+      {source ? (
+        <Image source={source} style={styles.image} resizeMethod="resize" />
       ) : (
         <Ionicons name={fallbackIcon} size={Math.round(size * 0.46)} color={colors.primary} />
       )}

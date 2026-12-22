@@ -5,6 +5,7 @@ import { useProgramStore } from '../store/programStore';
 import { useThemeColors } from '../theme/useThemeColors';
 import { SCREEN_PADDING, spacing } from '../theme/tokens';
 import RestTimerButton from '../components/RestTimerButton';
+import { getExerciseThumbnail } from '../media/exerciseMedia';
 import type { SeancesStackParamList } from '../navigation/RootNavigator';
 import type { Exercise, SetLog } from '../models';
 import { confirmDestructive, keptHistoryNote, pluralize } from '../utils/confirm';
@@ -67,7 +68,7 @@ export default function ExercisesScreen({ route, navigation }: Props) {
   };
 
   const handleAddExercise = () => {
-    navigation.navigate('ExerciseCatalog', { programId, seanceId });
+    navigation.navigate('ExerciseCatalog', { mode: 'add', programId, seanceId });
   };
 
   const handlePickImage = async (exerciseId: string) => {
@@ -125,6 +126,7 @@ export default function ExercisesScreen({ route, navigation }: Props) {
                   : describeLastSet(lastSetByExercise.get(item.id))
               }
               imageUri={item.imageUri}
+              fallbackImage={getExerciseThumbnail(item.catalogId)}
               fallbackIcon="fitness-outline"
               isEditing={isEditing}
               isDone={todaySetCount > 0}

@@ -17,6 +17,8 @@ export interface ThemeColors {
   success: string;
   warning: string;
   overlay: string;
+  /** Muscle secondaire sur le schéma du corps (le principal utilise `primary`). */
+  muscleSecondary: string;
   /** Carte « inversée » (exercice déjà fait) : sombre en clair, claire en sombre. */
   inverseCard: string;
   onInverse: string;
@@ -44,6 +46,7 @@ export const LIGHT_COLORS: ThemeColors = {
   success: '#3C9A5F',
   warning: '#D08A2E',
   overlay: 'rgba(0,0,0,0.4)',
+  muscleSecondary: '#A5CDBE',
   inverseCard: '#1E2120',
   onInverse: '#F4F3EF',
   onInverseSubtle: '#A9AEAB',
@@ -67,6 +70,7 @@ export const DARK_COLORS: ThemeColors = {
   success: '#5DBB7E',
   warning: '#E3A452',
   overlay: 'rgba(0,0,0,0.6)',
+  muscleSecondary: '#3F7A64',
   inverseCard: '#F1F2EF',
   onInverse: '#16181A',
   onInverseSubtle: '#5E6461',

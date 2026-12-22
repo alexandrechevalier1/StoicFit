@@ -206,7 +206,18 @@ export default function WorkoutsScreen({ navigation }: Props) {
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
-      <ScreenHeader title="Sport" />
+      <ScreenHeader
+        title="Sport"
+        actions={
+          <Button
+            label="Exercices"
+            icon="library-outline"
+            variant="tinted"
+            size="sm"
+            onPress={() => navigation.navigate('ExerciseCatalog', { mode: 'browse' })}
+          />
+        }
+      />
       <FlatList
         data={programs}
         keyExtractor={(item) => item.id}

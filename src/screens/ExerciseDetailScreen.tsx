@@ -15,7 +15,9 @@ import { appendKeypadInput, parseDecimal, toDecimalInput } from '../utils/number
 import { confirmDestructive, pluralize } from '../utils/confirm';
 import { formatInteger, formatRelativeDay, formatWeight } from '../utils/format';
 import { pickSquareImage } from '../utils/pickImage';
-import { Button, EmptyState, IconButton, ScreenHeader, Sheet, Thumbnail } from '../components/ui';
+import { getCatalogExercise } from '../data/catalog';
+import { getExerciseThumbnail } from '../media/exerciseMedia';
+import { Button, EmptyState, IconButton, LinkRow, ScreenHeader, Sheet, Thumbnail } from '../components/ui';
 
 type Props = NativeStackScreenProps<SeancesStackParamList, 'ExerciseDetail'>;
 
@@ -81,7 +83,7 @@ export default function ExerciseDetailScreen({ route, navigation }: Props) {
     [setLogs, programId, seanceId, exerciseId]
   );
   // Pour pré-remplir la saisie : dernière série de cet exercice, sinon dernière série
-  // d'un exercice du même nom (ex. le même mouvement dans un autre programme).
+  // du même mouvement ailleurs (même exercice du catalogue, ou même nom).
   const lastSet = useMemo(() => {
     const latest = (logs: ExerciseSet[]) =>
       logs.reduce<ExerciseSet | undefined>(
@@ -91,12 +93,18 @@ export default function ExerciseDetailScreen({ route, navigation }: Props) {
     const nameKey = exercise?.name.trim().toLocaleLowerCase();
     return (
       latest(exerciseSets) ??
-      (nameKey
-        ? latest(setLogs.filter((log) => log.exerciseName.trim().toLocaleLowerCase() === nameKey))
-        : undefined)
+      latest(
+        setLogs.filter(
+          (log) =>
+            (exercise?.catalogId !== undefined && log.catalogId === exercise.catalogId) ||
+            (nameKey !== undefined && nameKey !== '' && log.exerciseName.trim().toLocaleLowerCase() === nameKey)
+        )
+      )
     );
-  }, [exerciseSets, setLogs, exercise?.name]);
+  }, [exerciseSets, setLogs, exercise?.name, exercise?.catalogId]);
   const colors = useThemeColors();
+  const catalogExercise = getCatalogExercise(exercise?.catalogId);
+  const fallbackImage = getExerciseThumbnail(exercise?.catalogId);
   const [isEditing, setIsEditing] = useState(false);
   const [isAddSetModalVisible, setIsAddSetModalVisible] = useState(false);
   const [isEditSetModalVisible, setIsEditSetModalVisible] = useState(false);
@@ -464,6 +472,7 @@ export default function ExerciseDetailScreen({ route, navigation }: Props) {
           <View style={[styles.card, styles.editCard, { backgroundColor: colors.card }]}>
             <Thumbnail
               imageUri={exercise?.imageUri}
+              fallbackImage={fallbackImage}
               fallbackIcon="fitness-outline"
               size={64}
               editable
@@ -488,7 +497,12 @@ export default function ExerciseDetailScreen({ route, navigation }: Props) {
           </View>
         ) : exerciseSets.length > 0 ? (
           <View style={[styles.card, styles.summaryCard, { backgroundColor: colors.card }]}>
-            <Thumbnail imageUri={exercise?.imageUri} fallbackIcon="fitness-outline" size={56} />
+            <Thumbnail
+              imageUri={exercise?.imageUri}
+              fallbackImage={fallbackImage}
+              fallbackIcon="fitness-outline"
+              size={56}
+            />
             <View style={styles.summaryMetrics}>
               <View style={styles.summaryMetric}>
                 <Text style={[typography.caption, { color: colors.subtleText }]}>Record</Text>
@@ -506,6 +520,23 @@ export default function ExerciseDetailScreen({ route, navigation }: Props) {
 
         {exercise?.subtitle && !isEditing ? (
           <Text style={[typography.caption, { color: colors.subtleText }]}>{exercise.subtitle}</Text>
+        ) : null}
+
+        {exercise && catalogExercise && !isEditing ? (
+          <LinkRow
+            icon="book-outline"
+            title="Fiche de l’exercice"
+            subtitle={catalogExercise.name}
+            onPress={() => navigation.navigate('ExerciseInfo', { catalogId: catalogExercise.id })}
+          />
+        ) : null}
+        {exercise && (isEditing || !catalogExercise) ? (
+          <LinkRow
+            icon="link-outline"
+            title={catalogExercise ? 'Changer la fiche associée' : 'Associer une fiche'}
+            subtitle={catalogExercise?.name ?? 'Animation, consignes et muscles travaillés'}
+            onPress={() => navigation.navigate('ExerciseCatalog', { mode: 'link', name: exercise.name, exerciseId })}
+          />
         ) : null}
 
         {setsByDate.length === 0 ? (

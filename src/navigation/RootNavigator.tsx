@@ -8,6 +8,8 @@ import SeancesScreen from '../screens/SeancesScreen';
 import ExercisesScreen from '../screens/ExercisesScreen';
 import ExerciseDetailScreen from '../screens/ExerciseDetailScreen';
 import ExerciseCatalogScreen from '../screens/ExerciseCatalogScreen';
+import ExerciseInfoScreen from '../screens/ExerciseInfoScreen';
+import UnlinkedExercisesScreen from '../screens/UnlinkedExercisesScreen';
 import AnalyticsScreen from '../screens/AnalyticsScreen';
 import NutritionScreen from '../screens/NutritionScreen';
 import ProfileScreen from '../screens/ProfileScreen';
@@ -20,12 +22,22 @@ export type RootTabParamList = {
   Profil: undefined;
 };
 
+export type ExerciseCatalogParams =
+  /** Consulter la bibliothèque. */
+  | { mode: 'browse' }
+  /** Choisir un ou plusieurs exercices pour une séance. */
+  | { mode: 'add'; programId: string; seanceId: string }
+  /** Rattacher un exercice existant ; sans `exerciseId`, tout ce qui porte ce nom. */
+  | { mode: 'link'; name: string; exerciseId?: string };
+
 export type SeancesStackParamList = {
   ProgramsList: undefined;
   SeancesList: { programId: string };
   ExerciseDetail: { programId: string; seanceId: string; exerciseId: string };
   ExercisesList: { programId: string; seanceId: string };
-  ExerciseCatalog: { programId: string; seanceId: string };
+  ExerciseCatalog: ExerciseCatalogParams;
+  ExerciseInfo: { catalogId: string };
+  UnlinkedExercises: undefined;
 };
 
 export type ProfilStackParamList = {
@@ -61,6 +73,8 @@ function SeancesStackNavigator() {
       <SeancesStack.Screen name="ExerciseDetail" component={ExerciseDetailScreen} />
       <SeancesStack.Screen name="ExercisesList" component={ExercisesScreen} />
       <SeancesStack.Screen name="ExerciseCatalog" component={ExerciseCatalogScreen} />
+      <SeancesStack.Screen name="ExerciseInfo" component={ExerciseInfoScreen} />
+      <SeancesStack.Screen name="UnlinkedExercises" component={UnlinkedExercisesScreen} />
     </SeancesStack.Navigator>
   );
 }

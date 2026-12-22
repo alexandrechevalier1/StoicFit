@@ -1,4 +1,4 @@
-import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, Text, TextInput, View, type ImageSourcePropType } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useThemeColors } from '../../theme/useThemeColors';
 import { radius, spacing, typography } from '../../theme/tokens';
@@ -12,6 +12,7 @@ type Props = {
   /** Info calculée affichée après la note (ex. « 3 séances »). */
   meta?: string;
   imageUri?: string;
+  fallbackImage?: ImageSourcePropType;
   fallbackIcon: IconName;
   isEditing: boolean;
   /** Déjà fait (ex. exercice réalisé aujourd'hui) : carte inversée + coche. */
@@ -35,6 +36,7 @@ export default function EditableItemRow({
   note,
   meta,
   imageUri,
+  fallbackImage,
   fallbackIcon,
   isEditing,
   isDone = false,
@@ -66,7 +68,13 @@ export default function EditableItemRow({
         pressed && !isEditing && { opacity: 0.7 },
       ]}
     >
-      <Thumbnail imageUri={imageUri} fallbackIcon={fallbackIcon} editable={isEditing} onPress={onPickImage} />
+      <Thumbnail
+        imageUri={imageUri}
+        fallbackImage={fallbackImage}
+        fallbackIcon={fallbackIcon}
+        editable={isEditing}
+        onPress={onPickImage}
+      />
 
       <View style={styles.body}>
         {isEditing ? (
