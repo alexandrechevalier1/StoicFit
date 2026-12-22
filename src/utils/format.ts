@@ -1,3 +1,5 @@
+import type { Prescription } from '../models';
+
 /** Poids lisible : « 100 », « 22,5 », « 22,25 » (pas de « 100,00 »). */
 export function formatWeight(weightKg: number): string {
   if (!Number.isFinite(weightKg)) return '0';
@@ -30,6 +32,18 @@ export function formatRelativeDay(iso: string | undefined): string {
 export function formatLoad(weightKg: number, bodyweight?: boolean): string {
   if (bodyweight) return weightKg > 0 ? `PDC + ${formatWeight(weightKg)} kg` : 'PDC';
   return `${formatWeight(weightKg)} kg`;
+}
+
+/** Repos : « 45 s », « 2 min », « 1 min 15 ». */
+export function formatRest(seconds: number): string {
+  if (seconds < 60) return `${seconds} s`;
+  const rest = seconds % 60;
+  return `${Math.floor(seconds / 60)} min${rest > 0 ? ` ${String(rest).padStart(2, '0')}` : ''}`;
+}
+
+/** Séries prévues : « 3 × 6 à 10 · RIR 2 ». */
+export function formatPrescription({ sets, repMin, repMax, rir }: Prescription): string {
+  return `${sets} × ${repMin === repMax ? repMin : `${repMin} à ${repMax}`} · ${formatRir(rir)}`;
 }
 
 /** Répétitions en réserve : « RIR 2 », « RIR 5+ », « Échec ». */

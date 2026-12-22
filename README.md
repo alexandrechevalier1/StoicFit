@@ -101,6 +101,17 @@ src/
 ```bash
 npx tsc --noEmit
 ```
+## Coach
+
+Le coach crée une séance ou un programme de 4 à 8 semaines, sans connexion et sans IA. Le moteur est dans `src/domain/coach` :
+
+- `constraints.ts` et `pool.ts` : matériel, zones sensibles et exercices que le coach peut proposer.
+- `generator.ts` : choix des exercices selon les cibles de volume, les lacunes, la récupération et les priorités.
+- `loads.ts` : charge conseillée d'après l'historique ; `progression.ts` : semaines et semaine allégée.
+- `plan.ts` : durée estimée et `validateSession`, qui vérifie matériel, temps, gênes et exclusions avant tout affichage.
+
+Les consignes sont enregistrées avec chaque exercice (`prescription`) et le calendrier avec le programme (`plan`). Ces champs sont facultatifs : les programmes créés à la main ne changent pas.
+
 ## Statistiques par muscle
 
 L'écran **Profil → Statistiques détaillées → Muscles** calcule tout sur l'appareil, sans connexion :

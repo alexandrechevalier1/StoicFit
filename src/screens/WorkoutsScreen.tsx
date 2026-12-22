@@ -11,7 +11,7 @@ import { formatInteger, formatRelativeDay, formatWeight } from '../utils/format'
 import { pickSquareImage } from '../utils/pickImage';
 import { useWorkingHistory, useWorkoutHistory } from '../hooks/useWorkoutHistory';
 import type { SeancesStackParamList } from '../navigation/RootNavigator';
-import { Button, EditableItemRow, EmptyState, IconButton, ScreenHeader } from '../components/ui';
+import { Button, EditableItemRow, EmptyState, IconButton, LinkRow, ScreenHeader } from '../components/ui';
 import WorkoutCalendar from '../components/WorkoutCalendar';
 import SeanceDaySheet from '../components/SeanceDaySheet';
 
@@ -186,6 +186,12 @@ export default function WorkoutsScreen({ navigation }: Props) {
       {history.length > 0 ? (
         <WorkoutCalendar history={history} selectedDateKey={selectedDateKey} onSelectDay={setSelectedDateKey} />
       ) : null}
+      <LinkRow
+        icon="sparkles-outline"
+        title="Coach"
+        subtitle="Séance ou programme sur mesure"
+        onPress={() => navigation.navigate('Coach')}
+      />
       <View style={[styles.sectionHeader, styles.sectionHeaderSpacing]}>
         <Text style={[typography.title, { color: colors.text }]}>Programmes</Text>
         {programs.length > 0 ? (

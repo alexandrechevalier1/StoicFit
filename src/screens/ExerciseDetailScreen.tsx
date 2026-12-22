@@ -17,6 +17,10 @@ import { appendKeypadInput, parseDecimal, toDecimalInput } from '../utils/number
 import { confirmDestructive, pluralize } from '../utils/confirm';
 import { formatInteger, formatRelativeDay, formatRir, formatWeight } from '../utils/format';
 import { workingSets } from '../utils/workoutHistory';
+import { getLocalDateKey } from '../utils/nutritionDate';
+import { getTodayPlan } from '../domain/coach/today';
+import { useCoachStore } from '../store/coachStore';
+import TodayPlanCard from '../components/coach/TodayPlanCard';
 import { pickSquareImage } from '../utils/pickImage';
 import { getCatalogExercise } from '../data/catalog';
 import { getExerciseThumbnail } from '../media/exerciseMedia';
@@ -78,6 +82,8 @@ export default function ExerciseDetailScreen({ route, navigation }: Props) {
       .find((p) => p.id === programId)
       ?.seances.find((s) => s.id === seanceId)
   );
+  const program = useProgramStore((state) => state.programs.find((p) => p.id === programId));
+  const maxLoads = useCoachStore((state) => state.answers?.maxLoads);
   const updateExercise = useProgramStore((state) => state.updateExercise);
   const updateSeance = useProgramStore((state) => state.updateSeance);
   const addSet = useProgramStore((state) => state.addSet);
@@ -112,6 +118,10 @@ export default function ExerciseDetailScreen({ route, navigation }: Props) {
     );
   }, [exerciseSets, setLogs, exercise?.name, exercise?.catalogId]);
   const colors = useThemeColors();
+  const todayPlan = useMemo(
+    () => getTodayPlan(program, exercise, setLogs, getLocalDateKey(), maxLoads),
+    [program, exercise, setLogs, maxLoads]
+  );
   const catalogExercise = getCatalogExercise(exercise?.catalogId);
   const fallbackImage = getExerciseThumbnail(exercise?.catalogId);
   const [isEditing, setIsEditing] = useState(false);
@@ -142,7 +152,14 @@ export default function ExerciseDetailScreen({ route, navigation }: Props) {
   };
 
   const openAddSetModal = () => {
-    if (lastSet) {
+    const hasSetToday = workingSets(exerciseSets).some((log) => getDateKey(log.date) === getLocalDateKey());
+    if (todayPlan && !hasSetToday && todayPlan.suggestion.kind !== 'unknown') {
+      // Première série du jour : on part de la consigne, ensuite de la série précédente.
+      const { suggestion } = todayPlan;
+      setRepsValue(String(suggestion.repMin));
+      setWeightValue(suggestion.kind === 'weight' ? toDecimalInput(suggestion.weightKg) : '');
+      setWeightBodyweight(suggestion.kind === 'bodyweight');
+    } else if (lastSet) {
       setRepsValue(String(lastSet.reps));
       setWeightValue(toDecimalInput(lastSet.weightKg));
       setWeightBodyweight(lastSet.bodyweight ?? false);
@@ -462,7 +479,7 @@ export default function ExerciseDetailScreen({ route, navigation }: Props) {
         onBack={() => navigation.goBack()}
         actions={
           <>
-            {!isEditing ? <RestTimerButton /> : null}
+            {!isEditing ? <RestTimerButton suggestedSeconds={todayPlan?.prescription.restSeconds} /> : null}
             <Button
               label={isEditing ? 'Terminé' : 'Modifier'}
               variant={isEditing ? 'filled' : 'tinted'}
@@ -528,6 +545,8 @@ export default function ExerciseDetailScreen({ route, navigation }: Props) {
             </View>
           </View>
         ) : null}
+
+        {todayPlan && !isEditing ? <TodayPlanCard plan={todayPlan} /> : null}
 
         {exercise?.subtitle && !isEditing ? (
           <Text style={[typography.caption, { color: colors.subtleText }]}>{exercise.subtitle}</Text>

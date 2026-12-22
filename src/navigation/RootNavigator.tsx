@@ -2,6 +2,7 @@ import { DarkTheme, DefaultTheme, NavigationContainer, type LinkingOptions, type
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import Ionicons from '@expo/vector-icons/Ionicons';
+import type { Focus } from '../domain/coach/generator';
 import type { IconName } from '../components/ui/IconButton';
 import WorkoutsScreen from '../screens/WorkoutsScreen';
 import SeancesScreen from '../screens/SeancesScreen';
@@ -9,6 +10,9 @@ import ExercisesScreen from '../screens/ExercisesScreen';
 import ExerciseDetailScreen from '../screens/ExerciseDetailScreen';
 import ExerciseCatalogScreen from '../screens/ExerciseCatalogScreen';
 import ExerciseInfoScreen from '../screens/ExerciseInfoScreen';
+import CoachScreen from '../screens/CoachScreen';
+import CoachSettingsScreen from '../screens/CoachSettingsScreen';
+import CoachPlanScreen from '../screens/CoachPlanScreen';
 import UnlinkedExercisesScreen from '../screens/UnlinkedExercisesScreen';
 import AnalyticsScreen from '../screens/AnalyticsScreen';
 import NutritionScreen from '../screens/NutritionScreen';
@@ -30,6 +34,10 @@ export type ExerciseCatalogParams =
   /** Rattacher un exercice existant ; sans `exerciseId`, tout ce qui porte ce nom. */
   | { mode: 'link'; name: string; exerciseId?: string };
 
+export type CoachPlanParams =
+  | { kind: 'session'; focus: Focus; minutes: number }
+  | { kind: 'program'; weeks: number; minutes: number };
+
 export type SeancesStackParamList = {
   ProgramsList: undefined;
   SeancesList: { programId: string };
@@ -38,6 +46,9 @@ export type SeancesStackParamList = {
   ExerciseCatalog: ExerciseCatalogParams;
   ExerciseInfo: { catalogId: string };
   UnlinkedExercises: undefined;
+  Coach: undefined;
+  CoachSettings: undefined;
+  CoachPlan: CoachPlanParams;
 };
 
 export type ProfilStackParamList = {
@@ -75,6 +86,9 @@ function SeancesStackNavigator() {
       <SeancesStack.Screen name="ExerciseCatalog" component={ExerciseCatalogScreen} />
       <SeancesStack.Screen name="ExerciseInfo" component={ExerciseInfoScreen} />
       <SeancesStack.Screen name="UnlinkedExercises" component={UnlinkedExercisesScreen} />
+      <SeancesStack.Screen name="Coach" component={CoachScreen} />
+      <SeancesStack.Screen name="CoachSettings" component={CoachSettingsScreen} />
+      <SeancesStack.Screen name="CoachPlan" component={CoachPlanScreen} />
     </SeancesStack.Navigator>
   );
 }

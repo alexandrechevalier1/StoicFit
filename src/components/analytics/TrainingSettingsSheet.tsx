@@ -8,7 +8,7 @@ import { useTrainingSettingsStore } from '../../store/trainingSettingsStore';
 import { useThemeColors } from '../../theme/useThemeColors';
 import { spacing, TOUCH_TARGET, typography } from '../../theme/tokens';
 import { formatWeight } from '../../utils/format';
-import { Button, Chip, Sheet } from '../ui';
+import { Button, ChipSelect, Sheet } from '../ui';
 import TargetEditor from './TargetEditor';
 
 type Props = {
@@ -29,20 +29,20 @@ export default function TrainingSettingsSheet({ visible, onClose, targets }: Pro
 
   return (
     <Sheet visible={visible} onClose={onClose} title="Cibles de volume">
-      <ChipRow title="Votre niveau" options={LEVELS} selected={settings.level} getLabel={(level) => LEVEL_LABELS[level]} onSelect={settings.setLevel} />
-      <ChipRow
+      <ChipSelect title="Votre niveau" options={LEVELS} selected={settings.level ? [settings.level] : []} getLabel={(level) => LEVEL_LABELS[level]} onPress={settings.setLevel} />
+      <ChipSelect
         title="Votre objectif"
         options={OBJECTIVES}
-        selected={settings.objective}
+        selected={settings.objective ? [settings.objective] : []}
         getLabel={(objective) => OBJECTIVE_LABELS[objective]}
-        onSelect={settings.setObjective}
+        onPress={settings.setObjective}
       />
-      <ChipRow
+      <ChipSelect
         title="Muscle secondaire : part d’une série"
         options={SECONDARY_WEIGHTS}
-        selected={settings.secondaryWeight}
+        selected={[settings.secondaryWeight]}
         getLabel={formatWeight}
-        onSelect={settings.setSecondaryWeight}
+        onPress={settings.setSecondaryWeight}
       />
 
       <View style={styles.group}>
@@ -80,32 +80,9 @@ export default function TrainingSettingsSheet({ visible, onClose, targets }: Pro
   );
 }
 
-type ChipRowProps<T extends string | number> = {
-  title: string;
-  options: T[];
-  selected: T | null;
-  getLabel: (value: T) => string;
-  onSelect: (value: T) => void;
-};
-
-function ChipRow<T extends string | number>({ title, options, selected, getLabel, onSelect }: ChipRowProps<T>) {
-  const colors = useThemeColors();
-  return (
-    <View style={styles.group}>
-      <Text style={[typography.captionStrong, { color: colors.subtleText }]}>{title}</Text>
-      <View style={styles.chips}>
-        {options.map((option) => (
-          <Chip key={option} label={getLabel(option)} selected={option === selected} onPress={() => onSelect(option)} />
-        ))}
-      </View>
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   group: { gap: spacing.sm },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   target: { borderTopWidth: StyleSheet.hairlineWidth, paddingBottom: spacing.xs },
   targetHeader: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: TOUCH_TARGET },
 });

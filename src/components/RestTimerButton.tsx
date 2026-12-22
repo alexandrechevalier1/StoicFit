@@ -17,11 +17,20 @@ function formatSeconds(totalSeconds: number): string {
 
 const CLOCK_MESSAGE = 'StoicFit · Récupération';
 
-export default function RestTimerButton() {
+type Props = {
+  /** Repos prévu pour l'exercice : proposé en premier. */
+  suggestedSeconds?: number;
+};
+
+export default function RestTimerButton({ suggestedSeconds }: Props) {
   const colors = useThemeColors();
   const insets = useSafeAreaInsets();
   const [isMenuVisible, setIsMenuVisible] = useState(false);
-  const [selectedSeconds, setSelectedSeconds] = useState(PRESETS_SECONDS[0]);
+  const [selectedSeconds, setSelectedSeconds] = useState(suggestedSeconds ?? PRESETS_SECONDS[0]);
+  const presets =
+    suggestedSeconds && !PRESETS_SECONDS.includes(suggestedSeconds)
+      ? [...PRESETS_SECONDS, suggestedSeconds].sort((a, b) => a - b)
+      : PRESETS_SECONDS;
   // Le décompte repose sur une heure de fin : il reste juste même si l'app
   // passe en arrière-plan (les timers JS y sont suspendus).
   const [endAt, setEndAt] = useState<number | null>(null);
@@ -134,7 +143,7 @@ export default function RestTimerButton() {
               ) : null}
 
               <View style={styles.presetsRow}>
-                {PRESETS_SECONDS.map((seconds) => (
+                {presets.map((seconds) => (
                   <Pressable
                     key={seconds}
                     style={({ pressed }) => [

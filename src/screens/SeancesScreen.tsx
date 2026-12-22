@@ -7,6 +7,7 @@ import { SCREEN_PADDING, spacing } from '../theme/tokens';
 import type { SeancesStackParamList } from '../navigation/RootNavigator';
 import type { Seance } from '../models';
 import { confirmDestructive, joinLines, keptHistoryNote, pluralize } from '../utils/confirm';
+import { formatCurrentWeek } from '../utils/formatPlan';
 import { pickSquareImage } from '../utils/pickImage';
 import { Button, EditableItemRow, EmptyState, IconButton, ScreenHeader } from '../components/ui';
 
@@ -57,7 +58,7 @@ export default function SeancesScreen({ route, navigation }: Props) {
     <View style={[styles.container, { backgroundColor: colors.background }]}>
       <ScreenHeader
         title={program?.name || 'Programme'}
-        subtitle={seances.length > 0 ? pluralize(seances.length, 'séance') : undefined}
+        subtitle={formatCurrentWeek(program?.plan) ?? (seances.length > 0 ? pluralize(seances.length, 'séance') : undefined)}
         onBack={() => navigation.goBack()}
         actions={
           seances.length > 0 ? (

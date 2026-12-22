@@ -12,6 +12,9 @@ import { confirmDestructive, keptHistoryNote, pluralize } from '../utils/confirm
 import { formatLoad } from '../utils/format';
 import { getLocalDateKey } from '../utils/nutritionDate';
 import { getSetLogDateKey, workingSets } from '../utils/workoutHistory';
+import { getTodayPlan } from '../domain/coach/today';
+import { useCoachStore } from '../store/coachStore';
+import { describeTodayPlan, formatCurrentWeek } from '../utils/formatPlan';
 import { pickSquareImage } from '../utils/pickImage';
 import { Button, EditableItemRow, EmptyState, IconButton, ScreenHeader } from '../components/ui';
 
@@ -29,10 +32,24 @@ export default function ExercisesScreen({ route, navigation }: Props) {
   const removeExercise = useProgramStore((state) => state.removeExercise);
   const updateExercise = useProgramStore((state) => state.updateExercise);
   const setLogs = useProgramStore((state) => state.setLogs);
+  const maxLoads = useCoachStore((state) => state.answers?.maxLoads);
   const colors = useThemeColors();
   const [isEditing, setIsEditing] = useState(false);
 
   const exercises = seance?.exercises ?? [];
+  const todayPlans = useMemo(
+    () =>
+      new Map(
+        (seance?.exercises ?? []).map((exercise) => [
+          exercise.id,
+          getTodayPlan(program, exercise, setLogs, getLocalDateKey(), maxLoads),
+        ])
+      ),
+    [program, seance?.exercises, setLogs, maxLoads]
+  );
+  /** Avec une consigne, un exercice est fait quand toutes ses séries le sont. */
+  const isExerciseDone = (exercise: Exercise) =>
+    (todaySetCountByExercise.get(exercise.id) ?? 0) >= (todayPlans.get(exercise.id)?.prescription.sets ?? 1);
 
   // Dernière série par exercice (ligne secondaire) et séries du jour
   // (un exercice avec au moins une série aujourd'hui est « fait »).
@@ -53,8 +70,8 @@ export default function ExercisesScreen({ route, navigation }: Props) {
     return { lastSetByExercise: lastSet, todaySetCountByExercise: todayCount };
   }, [setLogs, seanceId]);
 
-  const doneCount = exercises.filter((exercise) => todaySetCountByExercise.has(exercise.id)).length;
-  const subtitle = [program?.name, doneCount > 0 ? `${doneCount} sur ${exercises.length} fait${doneCount > 1 ? 's' : ''}` : null]
+  const doneCount = exercises.filter(isExerciseDone).length;
+  const subtitle = [formatCurrentWeek(program?.plan) ?? program?.name, doneCount > 0 ? `${doneCount} sur ${exercises.length} fait${doneCount > 1 ? 's' : ''}` : null]
     .filter(Boolean)
     .join(' · ');
 
@@ -116,20 +133,23 @@ export default function ExercisesScreen({ route, navigation }: Props) {
         }
         renderItem={({ item }) => {
           const todaySetCount = todaySetCountByExercise.get(item.id) ?? 0;
+          const plan = todayPlans.get(item.id);
           return (
             <EditableItemRow
               name={item.name}
               note={item.subtitle}
               meta={
                 todaySetCount > 0
-                  ? `${pluralize(todaySetCount, 'série')} aujourd'hui`
-                  : describeLastSet(lastSetByExercise.get(item.id))
+                  ? `${pluralize(todaySetCount, 'série')}${plan ? ` sur ${plan.prescription.sets}` : ''} aujourd'hui`
+                  : plan
+                    ? describeTodayPlan(plan)
+                    : describeLastSet(lastSetByExercise.get(item.id))
               }
               imageUri={item.imageUri}
               fallbackImage={getExerciseThumbnail(item.catalogId)}
               fallbackIcon="fitness-outline"
               isEditing={isEditing}
-              isDone={todaySetCount > 0}
+              isDone={isExerciseDone(item)}
               namePlaceholder="Nom de l'exercice"
               notePlaceholder="Note (ex : prise serrée)"
               onPress={() => navigation.navigate('ExerciseDetail', { programId, seanceId, exerciseId: item.id })}

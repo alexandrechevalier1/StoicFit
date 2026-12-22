@@ -1,5 +1,6 @@
 export { default as Button } from './Button';
 export { default as Chip } from './Chip';
+export { default as ChipSelect } from './ChipSelect';
 export { default as EditableItemRow } from './EditableItemRow';
 export { default as EmptyState } from './EmptyState';
 export { default as IconButton, type IconName } from './IconButton';
