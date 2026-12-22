@@ -13,7 +13,7 @@ import {
   type PlannedExercise,
   type SessionPlan,
 } from './plan';
-import { COACH_POOL, getPoolExercise, SLOT_IDS, SLOTS, type PoolExercise, type Slot } from './pool';
+import { COACH_POOL, getPoolExercise, SLOT_IDS, SLOTS, type PoolExercise } from './pool';
 import { buildWeeks } from './progression';
 
 export const FOCUS_LABELS = {
@@ -312,7 +312,7 @@ const isPrimaryIn = (sessions: SessionPlan[], group: MuscleGroup) =>
 function explain(sessions: SessionPlan[], request: CoachRequest, context: TrainingContext, picker: Picker): string[] {
   const notes: string[] = [];
   const gaps = context.gaps.filter((group) => isPrimaryIn(sessions, group)).slice(0, 3);
-  if (gaps.length > 0) notes.push(`Renforce vos muscles en retard ces 4 dernières semaines : ${labelsOf(gaps)}.`);
+  if (gaps.length > 0) notes.push(`Muscles en retard ces 4 dernières semaines : ${labelsOf(gaps)}.`);
 
   const priorities = request.priorityGroups.filter((group) => isPrimaryIn(sessions, group));
   if (priorities.length > 0) notes.push(`Plus de volume pour vos priorités : ${labelsOf(priorities)}.`);
@@ -380,6 +380,15 @@ export function generateSession(request: CoachRequest, focus: Focus = 'auto'): C
         : `Encore en récupération, volume réduit : ${labelsOf(resting)}.`
     );
   }
+  // Une priorité absente doit s'expliquer, sinon le questionnaire semble ignoré.
+  const absent = request.priorityGroups.filter(
+    (group) => inFocus(group) && !context.recovering.has(group) && !isPrimaryIn([session], group)
+  );
+  const served = absent.filter((group) => needs[group] < MIN_BENEFIT);
+  const postponed = absent.filter((group) => needs[group] >= MIN_BENEFIT);
+  if (served.length > 0) notes.push(`Priorités déjà assez travaillées ces 7 derniers jours : ${labelsOf(served)}.`);
+  if (postponed.length > 0) notes.push(`Priorités à caser dans une autre séance, faute de temps : ${labelsOf(postponed)}.`);
+
   if (focus === 'auto') session = { ...session, name: nameSession(session) };
   return { session, notes: [...explain([session], request, context, picker), ...notes] };
 }

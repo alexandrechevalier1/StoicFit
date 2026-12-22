@@ -73,7 +73,10 @@ export function suggestLoad(
     return { kind: 'bodyweight', repMin: Math.max(1, top - (repMax - repMin)), repMax: top };
   }
 
-  const loaded = logs.filter((log) => !log.bodyweight && log.weightKg > 0 && log.reps <= MAX_RELIABLE_REPS);
+  const allLoaded = logs.filter((log) => !log.bodyweight && log.weightKg > 0);
+  const reliable = allLoaded.filter((log) => log.reps <= MAX_RELIABLE_REPS);
+  // Avec un matériel léger, il n'y a parfois que des séries longues : mieux vaut s'en servir que tout oublier.
+  const loaded = reliable.length > 0 ? reliable : allLoaded;
   if (loaded.length === 0) return unknown;
 
   const oneRepMax = Math.max(...loaded.map((log) => log.weightKg * (1 + repsToFailure(log) / 30)));

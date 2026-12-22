@@ -275,3 +275,17 @@ describe('progression sur plusieurs semaines', () => {
     expect(applyWeek(base, undefined)).toBe(base);
   });
 });
+
+describe('priorités', () => {
+  it('explique pourquoi une priorité n’est pas dans la séance', () => {
+    const setLogs = makeSets(20, 'Side_Lateral_Raise', 3, { weightKg: 10, reps: 12 });
+    const { session, notes } = generateSession(makeRequest({ setLogs, priorityGroups: ['shoulders'] }));
+    expect(primaryGroups([session]).has('shoulders')).toBe(false);
+    expect(notes.join(' ')).toMatch(/Priorités déjà assez travaillées.*épaules/);
+  });
+
+  it('place une priorité qui manque de volume', () => {
+    const { session } = generateSession(makeRequest({ priorityGroups: ['shoulders'] }));
+    expect(primaryGroups([session]).has('shoulders')).toBe(true);
+  });
+});
