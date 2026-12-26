@@ -9,7 +9,7 @@ The look is "stone & laurel": warm mineral backgrounds, a single green accent, w
 
 ## Non-negotiable rules
 
-1. **No hard-coded colors.** Everything goes through `useThemeColors()` (`src/theme/colors.ts`). Never use `'#fff'`, `'#007AFF'` or `'#888'`. Text on `primary` uses `colors.onPrimary`.
+1. **No hard-coded colors.** Everything goes through `useThemeColors()` (`src/theme/useThemeColors.ts`); the palettes are in `src/theme/colors.ts`. Never use `'#fff'`, `'#007AFF'` or `'#888'`. Text on `primary` uses `colors.onPrimary`.
 2. **No emojis in the UI.** Icons are Ionicons only: `import Ionicons from '@expo/vector-icons/Ionicons'`, typed via `IconName` from `src/components/ui`. Use the `-outline` variant by default and the filled one for an active state.
 3. **Every text uses a role from `typography`** (`src/theme/tokens.ts`). No loose `fontSize: 15` and no `fontWeight: 'bold'`.
 4. **Spacing only from `spacing`** (4 / 8 / 12 / 16 / 24 / 32) and **radii only from `radius`** (8 / 12 / 16 / pill). The screen's side margin is `SCREEN_PADDING`.
@@ -28,6 +28,10 @@ The look is "stone & laurel": warm mineral backgrounds, a single green accent, w
 | `primary` / `onPrimary` / `primarySoft` | main action / content on primary / tinted background (thumbnails, secondary buttons) |
 | `success` / `warning` / `danger` | data states (goal met, over goal, destructive action), plus Faible / Modéré / Intense intensity |
 | `protein` / `carbs` / `fat` / `water` | nutrition data colors: always the same hue for the same macro |
+| `border` / `overlay` | separators / backdrop behind sheets |
+| `muscleSecondary` | secondary muscle on the body map (the main one uses `primary`) |
+| `volumeLow` / `volumeOnTarget` / `volumeHigh` | muscle volume against its target |
+| `inverseCard` / `onInverse` / `onInverseSubtle` | inverted card (exercise already done) and its text |
 
 Never add a decorative color. When a datum needs a hue, add a token to **both** palettes.
 
@@ -41,6 +45,10 @@ Never add a decorative color. When a datum needs a hue, add a token to **both** 
 - `EmptyState`: every empty list or screen. Icon, title, a sentence saying what to do, and an action when possible.
 - `Sheet`: every modal or input form (bottom sheet, `size="large"` for numeric keypads).
 - `ProgressBar`: gauges (macros, water, onboarding).
+- `Chip`: selectable pill, with an optional icon.
+- `ChipSelect`: titled group of chips, one or several active.
+- `Segmented`: single choice among a few options, on one line.
+- `LinkRow`: row with icon, title and subtitle that opens something.
 
 The `pickSquareImage()` helper (`src/utils/pickImage.ts`) is the only image picker.
 

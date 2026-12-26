@@ -12,6 +12,7 @@ App de musculation et de nutrition, utilisée pour de vrai à la salle. Interfac
 ## Données de l'utilisateur
 - Ne jamais perdre l'historique des séances. Si le format des programmes ou des séries change : augmenter `CURRENT_SCHEMA_VERSION`, écrire la migration dans `src/store/workoutMigrations.ts` et la tester.
 - Après une erreur de lecture, `programStore` bloque l'écriture pour ne pas écraser des données récupérables. Garder ce comportement.
+- La vraie app `com.thalos.fitnesstracker` contient les vraies séances : ne jamais la désinstaller ni installer par-dessus sans sauvegarde et accord. Pour un essai, utiliser l'app séparée `com.thalos.fitnesstracker.demo`.
 
 ## Interface
 - Charger le skill `stoicfit-design` avant de créer ou de modifier un écran, un composant ou un style.
